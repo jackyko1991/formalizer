@@ -1,6 +1,9 @@
 /**
  * Concept ▸ AI + human: the Riemann case. Pictures first (the Feynman way), from beginner to research:
  *   CriticalStrip      where the zeros live, drawn; and why 12 trillion checked zeros are evidence, not proof
+ *   PrimeSpectrum      "the primes are the frequencies of ζ": averaging along a vertical line shows lines at ln(prime powers)
+ *   SpinningPrimes     the same idea step by step: one arrow per prime power, the chain, counter-rotation at ln 3
+ *                      and at ln 6, then the scan (PrimeSpectrum as its last step)
  *   ProofArchitecture  a stepper: question → curated statement → AI search → machine gates → digestion → understanding,
  *                      with a lane for people and a lane for machines
  *   DigestionLadder    Tao's ranking (20 Nov 2026) of three results by how "digested" they are
@@ -16,7 +19,7 @@
  * Labels are [English, Traditional Chinese]. Animation is skipped when the reader prefers reduced motion.
  */
 import { RichText, useLang } from "@learnkit/web";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type L = readonly [string, string];
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -2128,6 +2131,618 @@ export function RefactorArchitecture() {
               "上面是同樣的陳述，下面是小得多的實作，而同一個核心檢查兩邊。",
             ])}
           </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ 1b. primes as frequencies
+
+/**
+ * Section 1: "the primes are the frequencies of ζ". Along the vertical line Re s = σ = 3/2,
+ * −ζ′/ζ(σ + it) = Σ Λ(n) n^{−σ} e^{−it·ln n}: each integer n spins at its own speed ln n. Averaging
+ * e^{iut}·(−ζ′/ζ)(σ + it) over 0 ≤ t ≤ T keeps only the terms whose speed is u, so the average, scanned over u, shows a
+ * line at ln n exactly when Λ(n) ≠ 0, that is, when n is a prime power. Computed live from the absolutely convergent
+ * series (n ≤ 4000); the longer the average (T), the sharper the lines. The idea follows Meditation Math's explainer
+ * (29 Nov 2026); the picture is this site's.
+ */
+const SPEC_SIGMA = 1.5;
+const SPEC_N = 4000;
+const SPEC_TERMS: { ln: number; a: number }[] = (() => {
+  const lp = new Float64Array(SPEC_N + 1); // Λ(n): ln p if n = p^k, else 0
+  const sieve = new Uint8Array(SPEC_N + 1);
+  for (let p = 2; p <= SPEC_N; p++) {
+    if (sieve[p]) continue;
+    for (let m = p * p; m <= SPEC_N; m += p) sieve[m] = 1;
+    for (let q = p; q <= SPEC_N; q *= p) lp[q] = Math.log(p);
+  }
+  const out: { ln: number; a: number }[] = [];
+  for (let n = 2; n <= SPEC_N; n++)
+    if (lp[n] > 0)
+      out.push({ ln: Math.log(n), a: lp[n] * Math.pow(n, -SPEC_SIGMA) });
+  return out;
+})();
+const SPEC_TS = [10, 30, 100, 300] as const;
+
+export function PrimeSpectrum() {
+  const { pick } = useLang();
+  const [T, setT] = useState<number>(100);
+  const U0 = 0.45;
+  const U1 = 2.98; // just past ln 19 ≈ 2.944
+  const W = 700;
+  const H = 250;
+  const X = (u: number) => 30 + ((u - U0) / (U1 - U0)) * (W - 50);
+  const Y = (v: number) => 190 - (v / 0.27) * 165;
+  const steps = 900;
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const u = U0 + ((U1 - U0) * i) / steps;
+    let re = 0;
+    let im = 0;
+    for (const { ln, a } of SPEC_TERMS) {
+      const x = T * (u - ln);
+      if (Math.abs(x) < 1e-9) {
+        re += a;
+        continue;
+      }
+      re += (a * Math.sin(x)) / x;
+      im += (a * (1 - Math.cos(x))) / x;
+    }
+    const v = Math.min(Math.hypot(re, im), 0.27);
+    d += `${i ? "L" : "M"}${X(u).toFixed(1)} ${Y(v).toFixed(1)}`;
+  }
+  const primePowers = [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19];
+  const composites = [6, 10, 12, 14, 15, 18];
+  return (
+    <div className="w-full space-y-2" data-testid="prime-spectrum">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-gray-600">
+          {pick([
+            "Average along the line up to height T =",
+            "沿著直線平均到高度 T =",
+          ])}
+        </span>
+        {SPEC_TS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setT(t)}
+            aria-pressed={T === t}
+            className={`rounded-full px-2.5 py-0.5 ${T === t ? "bg-(--lk-accent) text-white" : "bg-white text-gray-700 ring-1 ring-gray-200 hover:bg-gray-100"}`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full max-w-[700px]"
+        role="img"
+        aria-label={pick([
+          "Averaging along a vertical line of the complex plane: sharp lines appear at ln n exactly for the prime powers n = 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, and none at 6, 10, 12, …",
+          "沿著複平面的一條直線取平均：只有在質數冪 n = 2、3、4、5、7、8、9、11、13、16、17、19 的 ln n 處出現尖銳的譜線，6、10、12…… 處沒有",
+        ])}
+      >
+        <line
+          x1={30}
+          y1={Y(0)}
+          x2={W - 16}
+          y2={Y(0)}
+          strokeWidth={1.2}
+          className="stroke-gray-400"
+        />
+        <text
+          x={W - 16}
+          y={Y(0) + 30}
+          fontSize={10}
+          textAnchor="end"
+          className="fill-gray-500"
+        >
+          {pick([
+            "spin speed u (a line here means n = eᵘ)",
+            "旋轉速度 u（這裡有線代表 n = eᵘ）",
+          ])}
+        </text>
+        {composites.map((n) => (
+          <g key={n}>
+            <line
+              x1={X(Math.log(n))}
+              y1={Y(0)}
+              x2={X(Math.log(n))}
+              y2={Y(0) + 4}
+              className="stroke-gray-300"
+            />
+            <text
+              x={X(Math.log(n))}
+              y={Y(0) + 15}
+              fontSize={9}
+              textAnchor="middle"
+              className="fill-gray-400"
+            >
+              {n}
+            </text>
+          </g>
+        ))}
+        {primePowers.map((n) => (
+          <g key={n}>
+            <line
+              x1={X(Math.log(n))}
+              y1={Y(0)}
+              x2={X(Math.log(n))}
+              y2={Y(0) + 5}
+              className="stroke-rose-500"
+            />
+            <text
+              x={X(Math.log(n))}
+              y={Y(0) + 15}
+              fontSize={10}
+              textAnchor="middle"
+              className="fill-rose-700 font-semibold"
+            >
+              {n}
+            </text>
+          </g>
+        ))}
+        <path
+          d={d}
+          strokeWidth={1.5}
+          className="fill-none stroke-(--lk-accent)"
+        />
+        <text x={36} y={20} fontSize={11} className="fill-gray-700">
+          {pick([
+            "how much of the signal spins at speed u",
+            "訊號裡有多少以速度 u 旋轉",
+          ])}
+        </text>
+        <text x={36} y={235} fontSize={10} className="fill-gray-500">
+          {pick([
+            "red: prime powers (2, 3, 2², 5, 7, 2³, 3², …)   grey: mixed composites (6 = 2·3, 10 = 2·5, …)",
+            "紅：質數冪（2、3、2²、5、7、2³、3²…）  灰：混合了不同質因數的合數（6 = 2·3、10 = 2·5…）",
+          ])}
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Section 1, second tab: the rotation, step by step, before the spectrum. Each prime power n is an arrow of length
+ * Λ(n)·n^{−3/2} turning at speed ln n as t grows (composites like 6 have no arrow: Λ(6) = 0). Added tip to tail they
+ * make one point, −ζ′/ζ(3/2 + it), that wanders. Counter-rotate everything at speed u: the arrow whose speed is u stands
+ * still and the average of the wandering point over 0…t settles on it; at u = ln 6 nothing stands still and the average
+ * settles on 0. The last step is the scan over all u (PrimeSpectrum). The sum and the average use every n ≤ 4000 (the
+ * average in closed form); the chain draws every arrow, and the trail is the precomputed path, so both are continuous.
+ */
+const SPIN_STEPS: { title: L; u: number | null; text: L }[] = [
+  {
+    title: ["1 · One arrow per integer", "1 · 每個整數一支箭頭"],
+    u: 0,
+    text: [
+      "Each prime power $n$ gets an arrow of length $\\Lambda(n)\\, n^{-3/2}$, and as $t$ grows it turns at its own speed $\\ln n$: 2 slowest, 9 fastest. A mixed composite such as 6 has $\\Lambda(6) = 0$: no arrow at all.",
+      "每個質數冪 $n$ 都有一支長度為 $\\Lambda(n)\\, n^{-3/2}$ 的箭頭，隨著 $t$ 變大，以自己的速度 $\\ln n$ 旋轉：2 最慢，9 最快。像 6 這樣混合了不同質因數的合數，$\\Lambda(6) = 0$：根本沒有箭頭。",
+    ],
+  },
+  {
+    title: ["2 · Add them up", "2 · 把它們加起來"],
+    u: 0,
+    text: [
+      "Put all the arrows tip to tail: the big ones first, then a tiny tail from the rest. The end of the chain is one complex number, $-\\zeta'/\\zeta(3/2 + it)$, and as $t$ grows it wanders. Nothing in this tangle shows a prime yet.",
+      "把所有箭頭頭尾相接：先是幾支大的，接著是其餘箭頭組成的一小段尾巴。鏈的終點是一個複數 $-\\zeta'/\\zeta(3/2 + it)$，隨著 $t$ 變大到處遊走。在這團纏繞裡，還看不出任何質數。",
+    ],
+  },
+  {
+    title: ["3 · Counter-rotate at ln 3", "3 · 以 ln 3 反向旋轉"],
+    u: Math.log(3),
+    text: [
+      "Now turn the whole picture backwards at speed $u = \\ln 3$. Arrow 3 stands still; every other arrow still turns, at speed $\\ln n - \\ln 3$. Average the wandering point over time (the red dot): the turning arrows cancel, and the average settles on arrow 3 alone, $\\ln 3 / 3^{3/2} \\approx 0.211$.",
+      "現在把整張圖以速度 $u = \\ln 3$ 反向旋轉。箭頭 3 靜止不動；其他箭頭都還在轉，速度是 $\\ln n - \\ln 3$。把遊走的點對時間取平均（紅點）：還在轉的箭頭互相抵消，平均值停在箭頭 3 本身，$\\ln 3 / 3^{3/2} \\approx 0.211$。",
+    ],
+  },
+  {
+    title: ["4 · Try ln 6", "4 · 試試 ln 6"],
+    u: Math.log(6),
+    text: [
+      "Counter-rotate at $u = \\ln 6$ instead. There is no arrow 6, so nothing stands still: every arrow keeps turning, and the average settles on 0. The average at speed $\\ln n$ is non-zero exactly when $n$ is a prime power.",
+      "改成以 $u = \\ln 6$ 反向旋轉。沒有箭頭 6，所以沒有任何東西靜止：每支箭頭都繼續轉，平均值停在 0。在速度 $\\ln n$ 的平均值不為零，正好就是 $n$ 為質數冪的時候。",
+    ],
+  },
+  {
+    title: ["5 · Scan every speed", "5 · 掃過每一個速度"],
+    u: null,
+    text: [
+      "Do step 3 for every speed $u$ at once and plot the size of the average: a line stands at $\\ln n$ for each prime power, and nothing at 6, 10 or 12. Average longer and the lines sharpen.",
+      "對每一個速度 $u$ 都做第 3 步，把平均值的大小畫出來：每個質數冪都在 $\\ln n$ 立起一根線，6、10、12 那裡什麼都沒有。平均得越久，線越尖。",
+    ],
+  },
+];
+const SPIN_SHOWN = [2, 3, 4, 5, 6, 7, 8, 9];
+const SPIN_LAMBDA: Record<number, number> = {
+  2: Math.log(2),
+  3: Math.log(3),
+  4: Math.log(2),
+  5: Math.log(5),
+  6: 0,
+  7: Math.log(7),
+  8: Math.log(2),
+  9: Math.log(3),
+};
+const SPIN_RATE = 3; // units of t per second
+const SPIN_TMAX = 60;
+const SPIN_DT = 0.02; // the path's time step
+const SPIN_TRAIL = 15; // how much of the past path is drawn, in units of t
+
+/** How many links of the chain get arrowheads: the prime powers up to 9 (2, 3, 4, 5, 7, 8, 9), the first in SPEC_TERMS. */
+const SPIN_HEADS = 7;
+
+/**
+ * A vector drawn as a line with a filled triangular head at (x2, y2). The line stops at the head's base, and the head
+ * shrinks for a short vector so it never overshoots the tail.
+ */
+function Vec({
+  x1,
+  y1,
+  x2,
+  y2,
+  w,
+  head,
+  stroke,
+  fill,
+}: {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  w: number;
+  head: number;
+  stroke: string;
+  fill: string;
+}) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 0.5) return null;
+  const h = Math.min(head, len * 0.6);
+  const ux = dx / len;
+  const uy = dy / len;
+  const bx = x2 - ux * h;
+  const by = y2 - uy * h;
+  const hw = h * 0.5;
+  return (
+    <>
+      <line
+        x1={x1}
+        y1={y1}
+        x2={bx}
+        y2={by}
+        strokeWidth={w}
+        strokeLinecap="round"
+        className={stroke}
+      />
+      <polygon
+        points={`${x2},${y2} ${bx - uy * hw},${by + ux * hw} ${bx + uy * hw},${by - ux * hw}`}
+        className={fill}
+      />
+    </>
+  );
+}
+
+export function SpinningPrimes() {
+  const { pick } = useLang();
+  const reduce = useReducedMotion();
+  const [k, setK] = useState(0);
+  const [t, setT] = useState(reduce ? SPIN_TMAX : 0);
+  const [run, setRun] = useState(0);
+  const step = SPIN_STEPS[k];
+  // the wandering point's whole path for this speed, sampled finely once, so the trail is one continuous curve
+  const path = useMemo(() => {
+    if (step.u === null) return [] as [number, number][];
+    const uu = step.u;
+    const out: [number, number][] = [];
+    for (let i = 0; i * SPIN_DT <= SPIN_TMAX; i++) {
+      const tt = i * SPIN_DT;
+      let x = 0;
+      let y = 0;
+      for (const { ln, a } of SPEC_TERMS) {
+        const ph = (uu - ln) * tt;
+        x += a * Math.cos(ph);
+        y += a * Math.sin(ph);
+      }
+      out.push([x, y]);
+    }
+    return out;
+  }, [step.u]);
+  useEffect(() => {
+    if (reduce || step.u === null) {
+      setT(SPIN_TMAX);
+      return;
+    }
+    setT(0);
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const tt = Math.min(((now - start) / 1000) * SPIN_RATE, SPIN_TMAX);
+      setT(tt);
+      if (tt < SPIN_TMAX) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [k, run, reduce, step.u]);
+
+  const u = step.u ?? 0;
+  // the full sum Σ a_n e^{i(u − ln n)t}, and its time average over [0, t] in closed form
+  let sx = 0;
+  let sy = 0;
+  let ax = 0;
+  let ay = 0;
+  for (const { ln, a } of SPEC_TERMS) {
+    const ph = (u - ln) * t;
+    sx += a * Math.cos(ph);
+    sy += a * Math.sin(ph);
+    if (Math.abs(ph) < 1e-9) ax += a;
+    else {
+      ax += (a * Math.sin(ph)) / ph;
+      ay += (a * (1 - Math.cos(ph))) / ph;
+    }
+  }
+  // the last SPIN_TRAIL units of time of the path, ending exactly at the current point
+  const iNow = Math.floor(t / SPIN_DT);
+  const trail = path.slice(Math.max(0, iNow - SPIN_TRAIL / SPIN_DT), iNow + 1);
+  trail.push([sx, sy]);
+
+  const showSum = k >= 1;
+  const showAvg = k >= 2;
+  const target = k === 2 ? Math.log(3) / Math.pow(3, 1.5) : 0;
+  const CX = 470;
+  const CY = 150;
+  const S = 105;
+  const P = (x: number, y: number): [number, number] => [
+    CX + x * S,
+    CY - y * S,
+  ];
+  // the chain: every arrow tip to tail, in order of n, so it ends exactly at the sum (the far arrows are a tiny tail)
+  const chain: [number, number][] = [[0, 0]];
+  let cx = 0;
+  let cy = 0;
+  for (const { ln, a } of SPEC_TERMS) {
+    const ph = (u - ln) * t;
+    cx += a * Math.cos(ph);
+    cy += a * Math.sin(ph);
+    chain.push([cx, cy]);
+  }
+  const A2 = Math.log(2) * Math.pow(2, -1.5);
+  const sign = (v: number) => (v >= 0 ? "+" : "−");
+  const btn =
+    "rounded-md border border-gray-300 bg-white px-3 py-1 text-xs text-gray-700 hover:bg-gray-100 disabled:opacity-40";
+  return (
+    <div className="w-full space-y-3" data-testid="spinning-primes">
+      <div className="flex flex-wrap gap-1">
+        {SPIN_STEPS.map((st, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => setK(i)}
+            aria-pressed={i === k}
+            className={`rounded-full px-3 py-1 text-xs ${i === k ? "bg-(--lk-accent) text-white" : "bg-white text-gray-700 ring-1 ring-gray-200 hover:bg-gray-100"}`}
+          >
+            {pick(st.title)}
+          </button>
+        ))}
+      </div>
+      {step.u === null ? (
+        <PrimeSpectrum />
+      ) : (
+        <svg
+          viewBox="0 0 700 300"
+          className="w-full max-w-[700px]"
+          role="img"
+          aria-label={pick(step.title)}
+        >
+          {SPIN_SHOWN.map((n, i) => {
+            const x = 44 + (i % 4) * 76;
+            const y = 62 + Math.floor(i / 4) * 128;
+            const lam = SPIN_LAMBDA[n];
+            const len = ((lam * Math.pow(n, -1.5)) / A2) * 28;
+            const ph = (u - Math.log(n)) * t;
+            const still = lam > 0 && Math.abs(u - Math.log(n)) < 1e-9;
+            const ex = x + len * Math.cos(ph);
+            const ey = y - len * Math.sin(ph);
+            return (
+              <g key={n}>
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={31}
+                  strokeWidth={still ? 2.5 : 1}
+                  className={`fill-white ${still ? "stroke-rose-500" : "stroke-gray-300"}`}
+                />
+                {lam > 0 ? (
+                  <>
+                    <Vec
+                      x1={x}
+                      y1={y}
+                      x2={ex}
+                      y2={ey}
+                      w={2.2}
+                      head={7}
+                      stroke={
+                        still ? "stroke-rose-600" : "stroke-(--lk-accent)"
+                      }
+                      fill={still ? "fill-rose-600" : "fill-(--lk-accent)"}
+                    />
+                  </>
+                ) : (
+                  <text
+                    x={x}
+                    y={y + 4}
+                    fontSize={10}
+                    textAnchor="middle"
+                    className="fill-gray-400"
+                  >
+                    Λ(6) = 0
+                  </text>
+                )}
+                <text
+                  x={x}
+                  y={y + 46}
+                  fontSize={11}
+                  textAnchor="middle"
+                  className={`font-semibold ${lam > 0 ? "fill-gray-800" : "fill-gray-400"}`}
+                >
+                  n = {n}
+                </text>
+                <text
+                  x={x}
+                  y={y + 59}
+                  fontSize={9.5}
+                  textAnchor="middle"
+                  className="fill-gray-500"
+                >
+                  {lam > 0
+                    ? `${pick(["speed", "速度"])} ${(Math.log(n) - u).toFixed(2)}`
+                    : pick(["no arrow", "沒有箭頭"])}
+                </text>
+              </g>
+            );
+          })}
+          <line
+            x1={CX - 135}
+            y1={CY}
+            x2={CX + 215}
+            y2={CY}
+            className="stroke-gray-300"
+          />
+          <line
+            x1={CX}
+            y1={CY - 112}
+            x2={CX}
+            y2={CY + 125}
+            className="stroke-gray-300"
+          />
+          <text
+            x={CX + 212}
+            y={CY - 5}
+            fontSize={10}
+            textAnchor="end"
+            className="fill-gray-400"
+          >
+            Re
+          </text>
+          <text x={CX + 5} y={CY - 100} fontSize={10} className="fill-gray-400">
+            Im
+          </text>
+          {showSum && (
+            <>
+              {trail.length > 1 && (
+                <polyline
+                  points={trail.map(([x, y]) => P(x, y).join(",")).join(" ")}
+                  strokeWidth={1}
+                  className="fill-none stroke-gray-300"
+                />
+              )}
+              {/* the big arrows (n ≤ 9) with heads, then the tiny tail as one plain line */}
+              {chain.slice(0, SPIN_HEADS).map(([x0, y0], j) => {
+                const [x1, y1] = P(x0, y0);
+                const [x2, y2] = P(chain[j + 1][0], chain[j + 1][1]);
+                return (
+                  <Vec
+                    key={j}
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                    w={1.6}
+                    head={7}
+                    stroke="stroke-(--lk-accent)"
+                    fill="fill-(--lk-accent)"
+                  />
+                );
+              })}
+              <polyline
+                points={chain
+                  .slice(SPIN_HEADS)
+                  .map(([x, y]) => P(x, y).join(","))
+                  .join(" ")}
+                strokeWidth={1.2}
+                className="fill-none stroke-(--lk-accent)"
+              />
+              <circle
+                cx={P(sx, sy)[0]}
+                cy={P(sx, sy)[1]}
+                r={4}
+                className="fill-(--lk-accent)"
+              />
+            </>
+          )}
+          {showAvg && (
+            <>
+              <path
+                d={`M${P(target, 0)[0] - 5} ${CY - 5} l10 10 m0 -10 l-10 10`}
+                strokeWidth={1.6}
+                className="stroke-gray-700"
+              />
+              <circle
+                cx={P(ax, ay)[0]}
+                cy={P(ax, ay)[1]}
+                r={5.5}
+                className="fill-rose-500"
+              />
+            </>
+          )}
+          <text x={CX - 130} y={20} fontSize={11} className="fill-gray-700">
+            {showAvg
+              ? pick([
+                  `t = ${t.toFixed(1)}   red: the average so far   ×: ${k === 2 ? "arrow 3 alone" : "zero"}`,
+                  `t = ${t.toFixed(1)}   紅：目前為止的平均   ×：${k === 2 ? "只有箭頭 3" : "零"}`,
+                ])
+              : showSum
+                ? pick([
+                    `t = ${t.toFixed(1)}   the chain's end wanders`,
+                    `t = ${t.toFixed(1)}   鏈的終點到處遊走`,
+                  ])
+                : `t = ${t.toFixed(1)}`}
+          </text>
+          {showAvg && (
+            <text
+              x={CX - 130}
+              y={292}
+              fontSize={10.5}
+              fontFamily={MONO}
+              className="fill-rose-700"
+            >
+              {`${pick(["average", "平均"])} = ${ax.toFixed(3)} ${sign(ay)} ${Math.abs(ay).toFixed(3)}i   (${pick(["target", "目標"])} ${target.toFixed(3)})`}
+            </text>
+          )}
+        </svg>
+      )}
+      <p className="text-sm leading-relaxed text-gray-700">
+        <RichText text={pick(step.text)} />
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={k === 0}
+          onClick={() => setK(k - 1)}
+          className={btn}
+        >
+          ◂ {pick(["Back", "上一步"])}
+        </button>
+        <button
+          type="button"
+          disabled={k === SPIN_STEPS.length - 1}
+          onClick={() => setK(k + 1)}
+          className="rounded-md bg-(--lk-accent) px-3 py-1 text-xs text-white disabled:opacity-40"
+        >
+          {pick(["Next step", "下一步"])} ▸
+        </button>
+        {!reduce && step.u !== null && (
+          <button
+            type="button"
+            onClick={() => setRun((r) => r + 1)}
+            className={btn}
+          >
+            ↻ {pick(["Replay", "重播"])}
+          </button>
         )}
       </div>
     </div>

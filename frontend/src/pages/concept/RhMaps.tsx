@@ -837,20 +837,20 @@ function ComputeCost() {
             ["≈ 44.6 GiB", "約 44.6 GiB"],
           ],
           [
-            ["lean4lean, leanchecker", "lean4lean、leanchecker"],
-            ["finished (times not posted)", "已完成（未公布時間）"],
+            ["lean4lean, leanchecker (module by module)", "lean4lean、leanchecker（逐個模組）"],
+            ["finished on 20 Nov (times not posted)", "11 月 20 日完成（未公布時間）"],
             ["—", "—"],
           ],
           [
             [
-              "Lean's own kernels (default, paranoid; comparator's kernel stage)",
-              "Lean 自己的核心（預設、paranoid；comparator 的核心階段）",
+              "Lean's own kernels on the full export (default, paranoid)",
+              "Lean 自己的核心，跑完整匯出（預設、paranoid）",
             ],
             [
-              "single-threaded: still running after ≈ 45 h, as of 22 Nov 16:20 UTC",
-              "單執行緒：截至 11/22 16:20 UTC，跑了約 45 小時仍在跑",
+              "single-threaded, both accept: default 48 h 3 min (9 h 8 min with one allocator setting changed), paranoid 72 h 20 min; Comparator \"Your solution is okay!\" after 64 h",
+              "單執行緒，兩者都接受：預設核心 48 小時 3 分（改一個記憶體配置器設定後 9 小時 8 分），paranoid 72 小時 20 分；Comparator 在 64 小時後回報「Your solution is okay!」",
             ],
-            ["—", "—"],
+            ["82.6 GiB; paranoid 98.8 GiB", "82.6 GiB；paranoid 98.8 GiB"],
           ],
         ]}
       />
@@ -862,8 +862,8 @@ function ComputeCost() {
       />
       <p className="text-[11px] text-gray-500">
         {pick([
-          "Numbers from Andrew Sutherland's independent run (updated 22 November 2026, 16:20 UTC) and the re-check repository's notes; as of 22 November 2026.",
-          "數字來自 Andrew Sutherland 的獨立執行（2026 年 11 月 22 日 16:20 UTC 更新）與重驗儲存庫的筆記；截至 2026 年 11 月 22 日。",
+          "Numbers from Andrew Sutherland's independent run (page updated 27 November 2026, 17:27 UTC, when all its checks had finished) and the re-check repository's notes.",
+          "數字來自 Andrew Sutherland 的獨立執行（頁面於 2026 年 11 月 27 日 17:27 UTC 更新，當時所有檢查都已完成）與重驗儲存庫的筆記。",
         ])}{" "}
         <a
           href={SUTHERLAND}

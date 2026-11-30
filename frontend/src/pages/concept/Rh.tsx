@@ -9,6 +9,7 @@
 import { RelatedProblems, RichText, useLang } from "@learnkit/web";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { CardTabs } from "./CardTabs";
+import { MAYNARD, SERFATY, Watch, type Clip } from "./Watch";
 import {
   Callout,
   Figure,
@@ -29,6 +30,7 @@ import {
   MirrorPipelines,
   OneOpenStatement,
   OneStreamEach,
+  SpinningPrimes,
   ProofArchitecture,
   RefactorArchitecture,
   ShrinkingProof,
@@ -81,7 +83,7 @@ function Sub({ t }: { t: readonly [string, string] }) {
 }
 
 /** The stand section's timeline: who said or found what, in order of the events. */
-type Kind = "found" | "leans" | "sceptic" | "slow";
+type Kind = "found" | "leans" | "sceptic" | "slow" | "understand";
 const KIND: Record<Kind, { dot: string; chip: string; legend: L }> = {
   found: {
     dot: "bg-teal-600",
@@ -105,6 +107,11 @@ const KIND: Record<Kind, { dot: string; chip: string; legend: L }> = {
       "human checking is slow; machines' help is coming",
       "人工檢查很慢；機器的幫助正在到來",
     ],
+  },
+  understand: {
+    dot: "bg-rose-500",
+    chip: "bg-rose-50 text-rose-800 ring-rose-200",
+    legend: ["checked; understanding is the bottleneck", "已檢查；瓶頸在理解"],
   },
 };
 /** A freely licensed photo from Wikimedia Commons (public/people/CREDITS.md; Buzzard's is the Views page's). */
@@ -153,6 +160,9 @@ const FACES = {
   chambertLoir: { name: "Antoine Chambert-Loir" },
   masullo: { name: "Alessandro Maria Masullo" },
   sernau: { name: "Luke Sernau" },
+  serfaty: { name: "Sylvia Serfaty" },
+  maynard: { name: "James Maynard" },
+  rubinstein: { name: "Michael Rubinstein" },
   vakil: {
     name: "Ravi Vakil",
     photo: {
@@ -171,6 +181,8 @@ const EVENTS: {
   said: L;
   chip: L;
   faces: Face[];
+  /** recordings of what is quoted, opened at the moment */
+  clips?: Clip[];
 }[] = [
   {
     year: "1989",
@@ -268,6 +280,37 @@ const EVENTS: {
     chip: ["formalization found an error", "形式化找到錯誤"],
   },
   {
+    year: "24 Nov 2026",
+    kind: "understand",
+    faces: [FACES.serfaty],
+    who: [
+      "**Sylvia Serfaty** (Sorbonne Université)",
+      "**Sylvia Serfaty**（索邦大學）",
+    ],
+    said: [
+      'On France Culture: the Lean was "verified by the Lean community … that is why we are fairly sure it is right", but the proof "is not yet really written in human language". The 250,000-page machine translation is unreadable mush, already cut to a third by people in four days. The fear that ready-made answers kill understanding "does not really hold up": "better results have already been proved thanks to these new results."',
+      "在法國文化電台：這份 Lean「經過 Lean 社群驗證……所以我們相當確定它是對的」，但證明「還沒有真正用人的語言寫出來」。那 25 萬頁的機器翻譯是讀不下去的糊，人們四天內已把它縮到三分之一。擔心現成答案會扼殺理解的說法「站不太住」：「已經有人靠這些新結果證出更好的結果。」",
+    ],
+    chip: ["understanding is the bottleneck", "瓶頸在理解"],
+    clips: [
+      {
+        label: ["verified by the Lean community", "經 Lean 社群驗證"],
+        id: SERFATY,
+        at: 536,
+      },
+      {
+        label: ["not yet in human language", "還不是人的語言"],
+        id: SERFATY,
+        at: 386,
+      },
+      {
+        label: ["better results already", "已有更好的結果"],
+        id: SERFATY,
+        at: 838,
+      },
+    ],
+  },
+  {
     year: "25 Nov 2026",
     kind: "slow",
     faces: [FACES.sernau],
@@ -297,6 +340,49 @@ const EVENTS: {
       "群眾協作的形式化走到主線：七條目標定理全都靠一條沒有證明的陳述（定理 12.5.1.1，帶外零點互相抵消），而 Lean 證明了：這個抵消（對每個寬度）與主要主張本身等價。一位參與者提議明白記下：照原文寫的手稿沒有證出它的定理（第 3 節）。Hecke GRH 本身是否為真，是另一個問題。",
     ],
     chip: ["formalization found a gap", "形式化找到缺口"],
+  },
+  {
+    year: "27 Nov 2026",
+    kind: "understand",
+    faces: [FACES.maynard],
+    who: [
+      "**James Maynard** (Oxford, Fields Medal 2022)",
+      "**James Maynard**（牛津大學，2022 年菲爾茲獎）",
+    ],
+    said: [
+      'On Numberphile: "I\'m confident that it\'s been done", and "now the key bottleneck is in human understanding". He found inside it a "remarkably simple" new proof of Deligne\'s theorem, and expects to understand the whole proof in a year or two (section 2).',
+      "在 Numberphile：「我有信心這已經完成了」，以及「現在關鍵的瓶頸在人的理解」。他在裡面發現一個「出奇簡單」的 Deligne 定理新證明，並預期一兩年內能理解整個證明（第 2 節）。",
+    ],
+    chip: ["understanding is the bottleneck", "瓶頸在理解"],
+    clips: [
+      {
+        label: ["confident it has been done", "有信心已經完成"],
+        id: MAYNARD,
+        at: 228,
+      },
+      {
+        label: ["the bottleneck is human understanding", "瓶頸在人的理解"],
+        id: MAYNARD,
+        at: 837,
+      },
+    ],
+  },
+  {
+    year: "27 Nov 2026",
+    kind: "slow",
+    faces: [FACES.rubinstein],
+    who: [
+      "**Evidence:** a 45-page outline for people",
+      "**證據：** 一份 45 頁、寫給人看的大綱",
+    ],
+    said: [
+      "Michael Rubinstein (Waterloo) posts an outline of the shortened proof, written with Claude, Codex and Gemini in classical language: the reduction of RH to three theorems of the Lean development is proved in the paper, those three are only outlined (section 2). Digestion has begun, with machines helping on both sides.",
+      "Michael Rubinstein（滑鐵盧）貼出縮短版證明的大綱，與 Claude、Codex 和 Gemini 一起用古典語言寫成：從 RH 化約到 Lean 證明裡三條定理的那一段，在文中有證明；那三條定理只勾勒了大概（第 2 節）。消化已經開始，而兩邊都有機器在幫忙。",
+    ],
+    chip: [
+      "human checking is slow; machine help is arriving",
+      "人工檢查很慢；機器的幫助正在到來",
+    ],
   },
 ];
 
@@ -416,8 +502,8 @@ function ReadersFound() {
       />
       <P
         t={[
-          "Four days on, the crowdsourced formalization had stated most of the 940-page draft in Lean: about 13,200 theorems by 24 November, and in the chapters the trace formula rests on, all but eight proved by 26 November, from some 2,660 pull requests by about ninety people. Its README now says that Masullo is working with the project to fill in the remaining gaps. Along the way it proved 292 statements of the manuscript false as printed (each kept in Lean with a proof of its negation, next to a corrected statement that is proved), and its errata list about 790 entries. Most problems in the draft's own constructions came with a repair. The one that matters does not:",
-          "四天後，群眾協作的形式化已經把這份 940 頁草稿的大部分寫成 Lean：到 11 月 24 日約有 13,200 條定理已陳述；到 11 月 26 日，在跡公式所依賴的那些章節裡，只剩八條沒證，來自約九十人的大約 2,660 個 pull request。它的 README 現在說，Masullo 正和這個專案一起填補剩下的缺口。一路上它證明了手稿中 292 條陳述照原文寫的是錯的（每條都在 Lean 裡留下它的否定的證明，旁邊是證好的修正版），勘誤表約有 790 條。草稿自己的構造裡，大多數問題都找到了修補。最關鍵的那一個沒有：",
+          "Four days on, the crowdsourced formalization had stated most of the 940-page draft in Lean: about 13,200 theorems by 24 November, and in the chapters the trace formula rests on, all but seven proved by 27 November, from some 2,660 pull requests by about ninety people. Its README now says that Masullo is working with the project to fill in the remaining gaps. Along the way it proved 293 statements of the manuscript false as printed (each kept in Lean with a proof of its negation, next to a corrected statement that is proved), and its errata list about 790 entries. Most problems in the draft's own constructions came with a repair. The one that matters does not:",
+          "四天後，群眾協作的形式化已經把這份 940 頁草稿的大部分寫成 Lean：到 11 月 24 日約有 13,200 條定理已陳述；到 11 月 27 日，在跡公式所依賴的那些章節裡，只剩七條沒證，來自約九十人的大約 2,660 個 pull request。它的 README 現在說，Masullo 正和這個專案一起填補剩下的缺口。一路上它證明了手稿中 293 條陳述照原文寫的是錯的（每條都在 Lean 裡留下它的否定的證明，旁邊是證好的修正版），勘誤表約有 790 條。草稿自己的構造裡，大多數問題都找到了修補。最關鍵的那一個沒有：",
         ]}
       />
       <Figure
@@ -511,8 +597,8 @@ function OriginalStatus() {
             "靜態掃描在文字裡找不到 `axiom`、`sorry`、`native_decide` 或 `unsafe`，但它用了直接建立宣告的元程式，在那裡「核心是唯一的檢查」。這正是獨立核心之所以重要的原因。",
           ],
           [
-            "Andrew Sutherland (MIT) built it independently in a sandbox (all 175,187 modules, zero errors) and posted every checker's time and memory; Lean's own single-threaded kernels were still running there as of 22 November 2026, 16:20 UTC (section 5 shows the numbers).",
-            "Andrew Sutherland（MIT）在沙盒中獨立建置（全部 175,187 個模組，零錯誤），並公布每個檢查器花的時間與記憶體；截至 2026 年 11 月 22 日 16:20 UTC，Lean 自己的單執行緒核心在他那裡仍在執行（第 5 節列出這些數字）。",
+            "Andrew Sutherland (MIT) built it independently in a sandbox (all 175,187 modules, zero errors) and posted every checker's time and memory; Lean's own single-threaded kernels, still running on 22 November, finished and accepted the full proof: the default kernel after 48 hours (22 November), the paranoid one after 72 hours (23 November); his page, updated 27 November, says all its checks have finished (section 5 shows the numbers).",
+            "Andrew Sutherland（MIT）在沙盒中獨立建置（全部 175,187 個模組，零錯誤），並公布每個檢查器花的時間與記憶體；Lean 自己的單執行緒核心在 11 月 22 日仍在跑，後來都跑完並接受了完整證明：預設核心花了 48 小時（11 月 22 日），paranoid 核心花了 72 小時（11 月 23 日）；他在 11 月 27 日更新的頁面說，所有檢查都已完成（第 5 節列出這些數字）。",
           ],
           [
             'The Lean check is settled; the mathematics is not yet digested. Nobody can yet explain the proof\'s ideas, and acceptance by the wider mathematical community (journals, the Clay Institute, which still lists RH as open) is a separate step. The joint statement ends: "We look forward to all the activity in the mathematical community that will help explain the new ideas in this proof."',
@@ -546,8 +632,8 @@ function RefactorReview() {
       />
       <P
         t={[
-          "Build performance improved too. The original took about 8 hours and about 100 GB of memory to build, and a single-threaded run of Lean's own kernel was still going after about 45 hours (section 5). The compact edition builds in one to two hours on 12 cores with 24 GB (the README's figure), within reach of a good workstation.",
-          "建置效能也改善了。原版建置花了約 8 小時、約 100 GB 記憶體，而 Lean 自己的核心以單執行緒跑了約 45 小時還沒跑完（第 5 節）。精簡版在 12 核心、24 GB 上一到兩小時就能建置（README 的數字），一台好的工作站就做得到。",
+          "Build performance improved too. The original took about 8 hours and about 100 GB of memory to build, and a single-threaded run of Lean's own kernel took 48 hours to accept it (section 5). The compact edition builds in one to two hours on 12 cores with 24 GB (the README's figure), within reach of a good workstation.",
+          "建置效能也改善了。原版建置花了約 8 小時、約 100 GB 記憶體，而 Lean 自己的核心以單執行緒花了 48 小時才接受它（第 5 節）。精簡版在 12 核心、24 GB 上一到兩小時就能建置（README 的數字），一台好的工作站就做得到。",
         ]}
       />
       <Callout
@@ -650,6 +736,68 @@ function RefactorExplainer() {
   );
 }
 
+/**
+ * The "next" milestone's details: how long a proof for people is now, and what mathematicians expect (late November
+ * 2026). Alpöge's footnote 2 (alpo.ge/remark.pdf); Serfaty on France Culture (24 Nov), quoted in French from the
+ * broadcast; Maynard on Numberphile (27 Nov). The Chinese is this site's translation.
+ */
+function ForPeopleOutlook() {
+  const { pick } = useLang();
+  return (
+    <>
+      <List
+        items={[
+          [
+            '**How long would it be in words?** In a footnote to his note, Alpöge says he had Claude write the proof out in natural language and "hit 250,000+ pages"; Claude called it the GRH "book", and its Theorem 1 began by noting that the real numbers are totally ordered. That is a machine translation, not a paper.',
+            "**寫成文字會有多長？** Alpöge 在說明的一個註腳裡說，他讓 Claude 把證明寫成自然語言，結果「超過 25 萬頁」；Claude 把它叫做 GRH「之書」，而它的定理 1 一開頭就在說實數是全序的。那是機器翻譯，不是論文。",
+          ],
+          [
+            '**Sylvia Serfaty** (Sorbonne Université), on France Culture, 24 November: the 250,000 pages are « de la bouillie illisible » (unreadable mush), redundant and full of things "at the level of 1 + 1 = 2". Automatic reduction alone gives something "of the order of 1,000 or 2,000 pages"; « cette bouillie … a déjà été réduite au tiers de ça par les gens en 4 jours … ça va finir par tenir dans l\'ordre de centaines, peut-être mille » ("this mush has already been cut to a third by people in four days … it will end up fitting into hundreds of pages, perhaps a thousand"). She did not say which text was cut; the refactor of section 2 is the likeliest candidate.',
+            "**Sylvia Serfaty**（索邦大學），11 月 24 日在法國文化電台：那 25 萬頁是 « de la bouillie illisible »（讀不下去的糊），重複又充滿「1 + 1 = 2 等級」的東西。光靠自動化縮減，就能得到「大約一兩千頁」的東西；「這團糊……已經被人在四天內縮到三分之一……最後會縮到幾百頁、也許一千頁」。她沒有說被縮短的是哪一份文本；最可能指的是第 2 節的重構。",
+          ],
+          [
+            '**James Maynard** (Oxford, Fields Medal 2022), on Numberphile, 27 November: the first announcement, with only Lean and a mention of 250,000 pages, made him fear "some completely monstrous machine slop"; he is now "totally convinced that within the not too distant future humans will have a completely well understood proof of the Riemann hypothesis".',
+            "**James Maynard**（牛津大學，2022 年菲爾茲獎），11 月 27 日在 Numberphile：最初的公告只有 Lean，加上 25 萬頁的說法，讓他擔心那是「某種完全怪物般的機器垃圾」；現在他「完全相信，在不太遠的將來，人類會有一份被徹底理解的黎曼猜想證明」。",
+          ],
+        ]}
+      />
+      <Watch
+        clips={[
+          {
+            label: ["Serfaty: the 250,000 pages", "Serfaty：25 萬頁"],
+            id: SERFATY,
+            at: 623,
+          },
+          {
+            label: [
+              "Serfaty: a third in four days",
+              "Serfaty：四天縮到三分之一",
+            ],
+            id: SERFATY,
+            at: 784,
+          },
+          {
+            label: [
+              "Maynard: machine slop, then convinced",
+              "Maynard：機器垃圾，然後確信",
+            ],
+            id: MAYNARD,
+            at: 138,
+          },
+        ]}
+      />
+      <p className="text-xs text-gray-500">
+        <RichText
+          text={pick([
+            "Quotes are from the recordings; the Chinese is this site's translation. As of 30 November 2026 no complete proof written for people has been published.",
+            "引文出自錄音；中文為本站翻譯。截至 2026 年 11 月 30 日，還沒有完整的、寫給人看的證明發表。",
+          ])}
+        />
+      </p>
+    </>
+  );
+}
+
 /** One step in the life of the proof. `body` opens on demand; a step with status "next" is drawn dashed. */
 type Milestone = {
   id: string;
@@ -692,6 +840,16 @@ const MILESTONES: Milestone[] = [
     body: <OriginalStatus />,
   },
   {
+    id: "kernels",
+    date: ["22–23 Nov 2026", "2026/11/22–23"],
+    title: ["Lean's own kernels finish: accepted", "Lean 自己的核心跑完：接受"],
+    summary: [
+      "The slowest checks end. On Andrew Sutherland's run, Lean's default kernel accepts the full proof after 48 hours on one thread (82.6 GiB), its paranoid kernel after 72 hours, and the unmodified Comparator answers \"Your solution is okay!\" after 64 hours. His page, updated 27 November, says all its checks have finished.",
+      "最慢的檢查也結束了。在 Andrew Sutherland 的執行中，Lean 的預設核心以單執行緒花了 48 小時（82.6 GiB）接受完整證明，paranoid 核心花了 72 小時，未經修改的 Comparator 在 64 小時後回報「Your solution is okay!」。他在 11 月 27 日更新的頁面說，所有檢查都已完成。",
+    ],
+    status: "done",
+  },
+  {
     id: "refactor",
     date: ["25 Nov 2026", "2026/11/25"],
     title: [
@@ -718,14 +876,28 @@ const MILESTONES: Milestone[] = [
     body: <RefactorReview />,
   },
   {
+    id: "outline",
+    date: ["27 Nov 2026", "2026/11/27"],
+    title: [
+      "A first outline for people (partial)",
+      "第一份寫給人看的大綱（部分）",
+    ],
+    summary: [
+      "Michael Rubinstein posts a 45-page outline of the shortened proof (version 1.5), a fifteen-step study guide written with Claude, Codex and Gemini in the language of classical analytic number theory. It reduces RH to a one-sided bound for a sum over the primes inert in an imaginary quadratic field and deduces that bound from three theorems of the Lean development, A, B and C, whose proofs it only outlines: they still rest on the formal proof. A work in progress.",
+      "Michael Rubinstein 貼出縮短版證明的 45 頁大綱（1.5 版），一份分成十五步的研讀指南，與 Claude、Codex 和 Gemini 一起寫成，盡量使用古典解析數論的語言。它把 RH 化約成一個對虛二次域中惰性質數求和的單側上界，再從 Lean 證明裡的三條定理 A、B、C 推出這個上界；這三條定理的證明它只勾勒了大概，仍然依賴形式化證明。仍在進行中。",
+    ],
+    status: "done",
+  },
+  {
     id: "for-people",
     date: ["Next", "接下來"],
-    title: ["A proof written for people", "寫給人看的證明"],
+    title: ["A complete proof written for people", "一份完整、寫給人看的證明"],
     summary: [
-      'Still to come. Alpöge intends "to write it properly"; a 265-page working guide specialised to ζ, "written with Claude, Codex and Gemini as an aid to studying it", is linked from Michael Rubinstein\'s check page as a work in progress, and does not yet prove the main inequality. As of 27 November 2026.',
-      "還沒有出現。Alpöge 打算「好好地把它寫出來」；Michael Rubinstein 的檢查頁面連到一份 265 頁、專門針對 ζ 的工作指南，「與 Claude、Codex 和 Gemini 一起寫成，作為研讀它的輔助」，仍在進行中，還沒有證出主不等式。截至 2026 年 11 月 27 日。",
+      'Still to come. Alpöge intends "to write it properly". Besides the outline, Rubinstein\'s page links a 265-page working guide specialised to ζ, "written with Claude, Codex and Gemini as an aid to studying it", which reduces the main inequality to thirteen hypotheses stated in classical terms, none yet proved outright. As of 30 November 2026.',
+      "還沒有出現。Alpöge 打算「好好地把它寫出來」。除了那份大綱，Rubinstein 的頁面還連到一份 265 頁、專門針對 ζ 的工作指南，「與 Claude、Codex 和 Gemini 一起寫成，作為研讀它的輔助」，它把主不等式化約成十三條用古典語言陳述的假設，目前沒有一條被完整證出。截至 2026 年 11 月 30 日。",
     ],
     status: "next",
+    body: <ForPeopleOutlook />,
   },
 ];
 
@@ -1041,6 +1213,11 @@ function Timeline() {
                 >
                   {pick(e.chip)}
                 </span>
+                {e.clips && (
+                  <div className="mt-1.5">
+                    <Watch clips={e.clips} />
+                  </div>
+                )}
                 {e.kind === "sceptic" && (
                   <span className="ml-3 text-sm">
                     <SiteLink
@@ -1077,40 +1254,81 @@ export default function RhConcept({ section }: { section: string | null }) {
     >
       {/* ------------------------------------------------------------------------------------------------ 1 */}
       <Section page={PAGE} id="picture" n={1} title={SECTIONS[0].title}>
-        <P
-          t={[
-            "A function has infinitely many zeros in a narrow strip, and the claim is that every one of them sits on the strip's middle line. Watch them appear:",
-            "一個函數在一條窄帶裡有無窮多個零點，而這個猜想說：每一個都剛好落在窄帶的中線上。看它們一個個出現：",
+        <CardTabs
+          testid="rh-picture-tabs"
+          tabs={[
+            {
+              id: "zeros",
+              label: ["Where the zeros are", "零點在哪裡"],
+              body: (
+                <>
+                  <P
+                    t={[
+                      "A function has infinitely many zeros in a narrow strip, and the claim is that every one of them sits on the strip's middle line. Watch them appear:",
+                      "一個函數在一條窄帶裡有無窮多個零點，而這個猜想說：每一個都剛好落在窄帶的中線上。看它們一個個出現：",
+                    ]}
+                  />
+                  <Figure
+                    caption={[
+                      "Left: the first ten non-trivial zeros, all on the dashed line. Right: how far computers have checked. Every zero up to height $3 \\cdot 10^{12}$ (about 12 trillion of them) is on the line, and infinitely many lie above.",
+                      "左：前十個非平凡零點，全在虛線上。右：電腦檢查到多高。高度 $3 \\cdot 10^{12}$ 以下的每個零點（大約 12 兆個）都在線上，而上面還有無窮多個。",
+                    ]}
+                  >
+                    <CriticalStrip />
+                  </Figure>
+                  <P
+                    t={[
+                      "In detail: Riemann's zeta function starts as $\\zeta(s) = 1 + 1/2^s + 1/3^s + \\dots$ and extends to almost every complex number $s$ (all but $s = 1$, a pole). It is zero at $-2, -4, -6, \\dots$ (the *trivial* zeros). All its other zeros lie in the *critical strip* $0 < \\mathrm{Re}(s) < 1$. The **Riemann hypothesis** (RH, 1859) says they all lie exactly on the middle line, $\\mathrm{Re}(s) = 1/2$. Why care? The positions of the zeros control how evenly the prime numbers are spread out; RH is the strongest form of that control.",
+                      "細節是這樣：黎曼 zeta 函數一開始是 $\\zeta(s) = 1 + 1/2^s + 1/3^s + \\dots$，可以延拓到幾乎所有複數 $s$（只有 $s = 1$ 是極點）。它在 $-2, -4, -6, \\dots$ 等於零（*平凡* 零點）。其他零點都落在 *臨界帶* $0 < \\mathrm{Re}(s) < 1$ 裡。**黎曼猜想**（RH，1859）說：它們全都剛好落在正中間那條線 $\\mathrm{Re}(s) = 1/2$ 上。為什麼重要？零點的位置控制質數分布得有多均勻；RH 是這種控制最強的形式。",
+                    ]}
+                  />
+                  <Callout
+                    kind="warn"
+                    title={[
+                      "12 trillion zeros are evidence, not proof",
+                      "12 兆個零點是證據，不是證明",
+                    ]}
+                  >
+                    <P
+                      t={[
+                        "Checking is finite; the zeros are infinite. And number theory has famous statements that held for every case anyone computed, yet are false. Littlewood proved in 1914 that $\\pi(x) < \\mathrm{li}(x)$ fails infinitely often, though it holds for every $x$ ever computed. The Mertens conjecture was disproved in 1985 by Odlyzko and te Riele, and still no explicit counterexample is known. Numbers make RH very believable; only a proof makes it a theorem.",
+                        "檢查是有限的；零點是無限的。而數論裡有著名的陳述，對每個算過的例子都成立，卻是錯的。Littlewood 在 1914 年證明 $\\pi(x) < \\mathrm{li}(x)$ 會無窮多次不成立，儘管對每個算過的 $x$ 都成立。Mertens 猜想在 1985 年被 Odlyzko 與 te Riele 否證，至今仍找不到一個明確的反例。數據讓 RH 非常可信；只有證明才能讓它成為定理。",
+                      ]}
+                    />
+                  </Callout>
+                </>
+              ),
+            },
+            {
+              id: "primes",
+              label: ["Why ζ knows the primes", "為什麼 ζ 知道質數"],
+              body: (
+                <>
+                  <P
+                    t={[
+                      "**Why does a function of complex numbers know the primes?** Write $s = \\sigma + it$. Then $n^{-s} = n^{-\\sigma} e^{-it \\ln n}$: as $t$ grows, the term for $n$ is an arrow spinning at its own speed, $\\ln n$, so the imaginary part gives every integer a frequency. Take a close relative of $\\zeta$, its log-derivative $-\\zeta'/\\zeta(s) = \\sum \\Lambda(n)\\, n^{-s}$, whose coefficient $\\Lambda(n)$ is $\\ln p$ when $n$ is a power of a prime $p$ and $0$ otherwise. Walk up the vertical line $\\sigma = 3/2$, counter-rotate at a speed $u$ and average: every arrow still spinning cancels out, and only the one with speed exactly $u$ survives. Step by step:",
+                      "**為什麼一個複數的函數會知道質數？** 把 $s$ 寫成 $\\sigma + it$。那麼 $n^{-s} = n^{-\\sigma} e^{-it \\ln n}$：隨著 $t$ 變大，$n$ 這一項是一支以自己的速度 $\\ln n$ 旋轉的箭頭，所以虛部給了每個整數一個頻率。取 $\\zeta$ 的一個近親，它的對數導數 $-\\zeta'/\\zeta(s) = \\sum \\Lambda(n)\\, n^{-s}$，其中係數 $\\Lambda(n)$ 在 $n$ 是質數 $p$ 的冪時等於 $\\ln p$，否則為 $0$。沿著直線 $\\sigma = 3/2$ 往上走，以速度 $u$ 反向旋轉再取平均：還在轉的箭頭都互相抵消，只有速度剛好是 $u$ 的那一支留下來。一步一步看：",
+                    ]}
+                  />
+                  <Figure
+                    caption={[
+                      "Step through it. Everything is computed live from the series: the arrows, their sum, and the exact average. By the last step, knowing $\\zeta$ along one vertical line is, in effect, owning a table of primes.",
+                      "一步一步看。所有東西都直接從級數即時算出：箭頭、它們的和，以及精確的平均值。到最後一步，知道 $\\zeta$ 在一條直線上的值，實際上就等於擁有一張質數表。",
+                    ]}
+                  >
+                    <SpinningPrimes />
+                  </Figure>
+                  <P
+                    t={[
+                      "Turn the picture around and the zeros appear. Riemann's explicit formula writes the prime count as a smooth main term plus one wave for each pair of zeros $\\beta \\pm i\\gamma$: the height $\\gamma$ sets the wave's frequency, and the real part $\\beta$ sets how fast its size grows, like $x^{\\beta}$. So **the primes are the frequencies of ζ, and the zeros of ζ are the frequencies of the primes.** RH says every $\\beta$ is $1/2$: no wave grows faster than $\\sqrt{x}$. Since zeros on that line do exist, no smaller error is possible.",
+                      "把這張圖反過來看，零點就出現了。黎曼的顯式公式把質數的計數寫成一個平滑的主項，加上每一對零點 $\\beta \\pm i\\gamma$ 各貢獻的一列波：高度 $\\gamma$ 決定波的頻率，實部 $\\beta$ 決定波長大的速度，像 $x^{\\beta}$ 那樣。所以**質數是 ζ 的頻率，而 ζ 的零點是質數的頻率。** RH 說每個 $\\beta$ 都是 $1/2$：沒有一列波長得比 $\\sqrt{x}$ 快。而那條線上確實有零點，所以誤差不可能再更小。",
+                    ]}
+                  />
+                </>
+              ),
+            },
           ]}
         />
-        <Figure
-          caption={[
-            "Left: the first ten non-trivial zeros, all on the dashed line. Right: how far computers have checked. Every zero up to height $3 \\cdot 10^{12}$ (about 12 trillion of them) is on the line, and infinitely many lie above.",
-            "左：前十個非平凡零點，全在虛線上。右：電腦檢查到多高。高度 $3 \\cdot 10^{12}$ 以下的每個零點（大約 12 兆個）都在線上，而上面還有無窮多個。",
-          ]}
-        >
-          <CriticalStrip />
-        </Figure>
-        <P
-          t={[
-            "In detail: Riemann's zeta function starts as $\\zeta(s) = 1 + 1/2^s + 1/3^s + \\dots$ and extends to almost every complex number $s$ (all but $s = 1$, a pole). It is zero at $-2, -4, -6, \\dots$ (the *trivial* zeros). All its other zeros lie in the *critical strip* $0 < \\mathrm{Re}(s) < 1$. The **Riemann hypothesis** (RH, 1859) says they all lie exactly on the middle line, $\\mathrm{Re}(s) = 1/2$. Why care? The positions of the zeros control how evenly the prime numbers are spread out; RH is the strongest form of that control.",
-            "細節是這樣：黎曼 zeta 函數一開始是 $\\zeta(s) = 1 + 1/2^s + 1/3^s + \\dots$，可以延拓到幾乎所有複數 $s$（只有 $s = 1$ 是極點）。它在 $-2, -4, -6, \\dots$ 等於零（*平凡* 零點）。其他零點都落在 *臨界帶* $0 < \\mathrm{Re}(s) < 1$ 裡。**黎曼猜想**（RH，1859）說：它們全都剛好落在正中間那條線 $\\mathrm{Re}(s) = 1/2$ 上。為什麼重要？零點的位置控制質數分布得有多均勻；RH 是這種控制最強的形式。",
-          ]}
-        />
-        <Callout
-          kind="warn"
-          title={[
-            "12 trillion zeros are evidence, not proof",
-            "12 兆個零點是證據，不是證明",
-          ]}
-        >
-          <P
-            t={[
-              "Checking is finite; the zeros are infinite. And number theory has famous statements that held for every case anyone computed, yet are false. Littlewood proved in 1914 that $\\pi(x) < \\mathrm{li}(x)$ fails infinitely often, though it holds for every $x$ ever computed. The Mertens conjecture was disproved in 1985 by Odlyzko and te Riele, and still no explicit counterexample is known. Numbers make RH very believable; only a proof makes it a theorem.",
-              "檢查是有限的；零點是無限的。而數論裡有著名的陳述，對每個算過的例子都成立，卻是錯的。Littlewood 在 1914 年證明 $\\pi(x) < \\mathrm{li}(x)$ 會無窮多次不成立，儘管對每個算過的 $x$ 都成立。Mertens 猜想在 1985 年被 Odlyzko 與 te Riele 否證，至今仍找不到一個明確的反例。數據讓 RH 非常可信；只有證明才能讓它成為定理。",
-            ]}
-          />
-        </Callout>
         <Sources
           items={[
             {
@@ -1121,6 +1339,11 @@ export default function RhConcept({ section }: { section: string | null }) {
             {
               label: "Clay Mathematics Institute: the Riemann hypothesis",
               url: "https://www.claymath.org/millennium/riemann-hypothesis/",
+            },
+            {
+              label:
+                "Meditation Math, So what is the Riemann hypothesis, and how was it solved? (in Mandarin, YouTube, 29 Nov 2026): the spinning-arrow and zeros-as-waves pictures this section follows",
+              url: "https://www.youtube.com/watch?v=oFX1JteHx5E",
             },
           ]}
         />
@@ -1227,6 +1450,31 @@ export default function RhConcept({ section }: { section: string | null }) {
             "陶哲軒在 2026 年 11 月 20 日把三個新結果「依目前被『消化』的程度由高到低」排列：Euler 爆破（有人可讀的證明，也已在 Lean 中形式化）、Navier–Stokes 爆破（「技術上人可讀」，有 Lean 形式化，但還需要一份正式、專業寫成的證明），以及 Alpöge 的 GRH：「一個（巨大的）只有 Lean 的證明」。他沒有對正確性下判斷，並預期「消化的過程需要一些時間」。",
           ]}
         />
+        <P
+          t={[
+            'The first rungs of digestion have been climbed. James Maynard (Oxford, Fields Medal 2022, a specialist in primes) said on Numberphile on 27 November 2026 that he is "confident that it\'s been done". The proof combines "very deep algebraic and arithmetic ideas" with "very serious analytic ingredients", as he had always expected a proof would. Inside it he found a "remarkably simple", more concrete new proof of Deligne\'s theorem (the Riemann hypothesis part of the Weil conjectures, RH\'s analogue over finite fields), something "various mathematicians had tried quite hard to produce". To him it "seems to be much more on the extraordinary end": "no one was really close to this". He expects to understand the whole proof "maybe in a year\'s time, maybe it\'ll take me two years".',
+            "消化的頭幾階已經有人爬上去了。James Maynard（牛津大學，2022 年菲爾茲獎，專研質數）2026 年 11 月 27 日在 Numberphile 上說，他「有信心這已經完成了」。這個證明結合了「非常深的代數與算術想法」和「非常紮實的分析成分」，正如他一直預期的那樣。他在裡面發現一個「出奇簡單」、更具體的 Deligne 定理新證明（Weil 猜想中的黎曼猜想部分，也就是 RH 在有限域上的類比），這是「好幾位數學家都很努力想做出來」的東西。他覺得這「更接近非凡的那一端」：「沒有人真的接近這個」。他預期自己能理解整個證明，「也許一年，也許要兩年」。（中文為本站翻譯。）",
+          ]}
+        />
+        <Watch
+          clips={[
+            {
+              label: ["confident it has been done", "有信心已經完成"],
+              id: MAYNARD,
+              at: 228,
+            },
+            {
+              label: [
+                "the new proof of Deligne's theorem",
+                "Deligne 定理的新證明",
+              ],
+              id: MAYNARD,
+              at: 314,
+            },
+            { label: ["no one was close", "沒有人接近"], id: MAYNARD, at: 384 },
+            { label: ["a year or two", "一兩年"], id: MAYNARD, at: 802 },
+          ]}
+        />
         <Sub t={["The proof, version by version", "這份證明，一版一版來看"]} />
         <ProofVersions />
         <Sources
@@ -1273,6 +1521,16 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 "T. Tao, Unforced Euler singularity, unforced Navier–Stokes singularity, and the generalized Riemann hypothesis (20 Nov 2026)",
               url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+            },
+            {
+              label:
+                'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)',
+              url: "https://www.youtube.com/watch?v=FMJrEzK1wz4",
+            },
+            {
+              label:
+                "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ?, with Sylvia Serfaty and François Charles (YouTube, 24 Nov 2026)",
+              url: "https://www.youtube.com/watch?v=OwTbr2XdV28",
             },
             {
               label:
@@ -1433,6 +1691,24 @@ export default function RhConcept({ section }: { section: string | null }) {
               "主流觀點有很好的紀錄：幾乎所有數學都是在沒有證明助理的情況下建立的，上面的錯誤也都被發現並修補，而且常常是由人完成的。上面的案例說明人工檢查可能漏掉問題好幾年，而形式化能抓到它們；它們並沒有說明自然語言證明是不必要的。一份沒有人理解的 1700 萬行 Lean 證明回答了 *它成立嗎？*，卻留下 *它教了我們什麼？* 沒有回答。這就是本站要求兩者都要有的原因。",
             ]}
           />
+          <P
+            t={[
+              'Mathematicians who accept the Lean proof say the same. James Maynard: "now the key bottleneck is in human understanding". A proof with no insight would be like "a message from aliens" with "a zero knowledge proof that it\'s definitely correct": "completely unsatisfying", and "it wouldn\'t really change anything for me".',
+              "接受這份 Lean 證明的數學家也這麼說。James Maynard：「現在關鍵的瓶頸在人的理解」。一個沒有洞見的證明，就像「一則外星人傳來的訊息」，附上「一個保證它一定正確的零知識證明」：「完全無法令人滿足」，而且「對我來說什麼都沒有改變」。（中文為本站翻譯。）",
+            ]}
+          />
+          <Watch
+            clips={[
+              {
+                label: [
+                  "James Maynard on Numberphile",
+                  "James Maynard 在 Numberphile",
+                ],
+                id: MAYNARD,
+                at: 837,
+              },
+            ]}
+          />
         </Callout>
         <Sources
           items={[
@@ -1474,6 +1750,11 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 "K. Buzzard, Fermat's Last Theorem — how it's going (Xena, 11 Dec 2024)",
               url: "https://xenaproject.wordpress.com/2024/12/11/fermats-last-theorem-how-its-going/",
+            },
+            {
+              label:
+                'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)',
+              url: "https://www.youtube.com/watch?v=FMJrEzK1wz4",
             },
           ]}
         />

@@ -7,6 +7,7 @@
  */
 import { useLang } from "@learnkit/web";
 import { CardTabs } from "./CardTabs";
+import { MAYNARD, SERFATY, SV101, Watch } from "./Watch";
 import { Callout, Figure, List, P, Page, Section, SiteLink, Sources, Table, type SectionInfo } from "../kit";
 import { DependencyStacks, DivideConquer, InfoDialog, Eras, GitFlow, GoTimeline, OneMind, PaperStacks, ReadingBudget, ReversePath, TasteFunnel, TddCycle, WorkflowSwitch } from "./AiNativeFigures";
 
@@ -116,7 +117,13 @@ export default function AiNativeConcept({ section }: { section: string | null })
               "AI 代理（例如 Claude Code、Codex 或 Antigravity）的核心模型，可能和網頁聊天機器人（瀏覽器裡的 ChatGPT、Gemini 或 Claude）相同。差別在於工作的環境：代理在*建置好的環境裡*工作，包括你的專案、Lean、Mathlib、核心的錯誤訊息與其他工具，並且一連工作好幾個小時。有了這樣的環境建置與為該領域打造的工具，它能做的遠多於聊天機器人。把一個問題丟進網頁聊天機器人，很可能令你失望；代理是一個要與它**協作**的工具，不是一個問了就有答案的神諭。而且**在 2026 年，它不會從頭到尾自己解決頂尖難題**：選題與方向、寫陳述、評判結果，仍然要靠專家。",
             ]}
           />
-          <InfoDialog id="agent" label={["Chatbot vs agent, and what guidance means", "聊天機器人與代理，以及什麼是指引"]} width="44rem">
+          <P
+            t={[
+              "**A caveat.** How much the expert's guidance mattered in the Riemann case is disputed. James Maynard credits Alpöge with \"non-trivial input\" but says \"a huge amount of the really deep heavy lifting was done by AI\"; others suspect that hints mostly save cost (the details below).",
+              "**一個保留。** 在黎曼這個案例裡，專家的指引究竟有多重要，仍有爭議。James Maynard 認為 Alpöge 有「不平凡的貢獻」，但「真正深刻的重活，有很大一部分是 AI 做的」；也有人懷疑提示主要只是省下成本（細節見下）。",
+            ]}
+          />
+          <InfoDialog id="agent" label={["Chatbot vs agent, what guidance means, and the dissent", "聊天機器人與代理、什麼是指引，以及反方的看法"]} width="44rem">
           <P
             t={[
               "**Same core, different tool.** A chatbot, such as the web version of ChatGPT, Gemini or Claude, answers a question in a chat window. An agent, such as Claude Code, Codex or Antigravity, may use the same model, but it works *inside a project*: it reads and edits the files, runs Lean, reads the kernel's errors, tries again, and keeps going for hours, often as many copies on many machines. Proofs on the scale of this page come from agents working in a Lean repository under a person's direction, not from pasting a problem into a chat box.",
@@ -151,6 +158,18 @@ export default function AiNativeConcept({ section }: { section: string | null })
               "面對難題，代理仍然需要**專業的指引**：需要一個夠懂這個領域的人，去選一個有希望的方向、把陳述寫對、看出代理卡住了、在原地打轉，或是證錯了東西，並判斷結果代表什麼。少了這些，代理可能跑上好幾天、什麼都沒交回來；或交回一份又長、又完全通過檢查、卻是沒人想要的陳述的證明。就像軟體一樣，代理讓有能力的人快得多；它不會取代「知道要做什麼」。",
             ]}
           />
+          <P
+            t={[
+              "**How much did the guidance matter? The dissent.** Nobody outside knows exactly how Alpöge and Claude worked: his note says little about it. Fields medallist James Maynard (Numberphile, 27 November 2026): \"Levent had a non-trivial input, but a huge amount of the really deep heavy lifting was done by AI\", and the field has no settled way to disentangle the two, \"if indeed it's possible\". On the Silicon Valley 101 podcast (in Mandarin, 24 November 2026), Shurui Liu (劉抒睿, Stanford) doubted the hints were essential: in two re-runs he described, of a Manin-constant result and of a reproof of the Hartshorne conjecture, agents reached the result without expert hints, only at higher cost (his account, not yet published). Lin Tian (Google DeepMind) compared the human's prompt to the heuristic in a search algorithm, and said that past the first thousand files the human becomes \"more like a cheerleader\" who mainly breaks the agent out of loops. **This site keeps its line**, for two reasons: on hard problems someone must still choose the problem, fix the statement and judge the result, and cheaper still matters when one run takes weeks of compute. But the share of the work, and how much a hint changes the outcome rather than the cost, are open questions.",
+              "**指引究竟有多重要？反方的看法。** 外人並不確切知道 Alpöge 和 Claude 是怎麼合作的：他的說明對此著墨很少。菲爾茲獎得主 James Maynard（Numberphile，2026 年 11 月 27 日）：「Levent 有不平凡的貢獻，但真正深刻的重活，有很大一部分是 AI 做的」，而這個領域還沒有公認的方法把兩者拆開，「如果真的拆得開的話」。在《矽谷101》播客上（普通話）（2026 年 11 月 24 日），劉抒睿（史丹佛）懷疑提示並非必要：他描述了兩次重跑，一次是 Manin 常數的結果，一次是 Hartshorne 猜想的重新證明，代理在沒有專家提示的情況下也得到了結果，只是成本更高（這是他的說法，尚未發表）。Lin Tian（Google DeepMind）把人的提示比作搜尋演算法裡的啟發函數，並說過了頭一千個檔案之後，人「更像是一個啦啦隊隊員」，主要是把代理從迴圈裡拉出來。**本站維持原本的看法**，理由有二：面對難題，仍然得有人選題、固定陳述、評判結果；而當一次執行要花上數週的運算時，省下成本本身就很重要。但工作怎麼分、一個提示改變的是結果還是成本，仍是開放的問題。",
+            ]}
+          />
+          <Watch
+            clips={[
+              { label: ["Maynard on credit", "Maynard 談功勞"], id: MAYNARD, at: 524 },
+              { label: ["Silicon Valley 101: how Alpöge and Claude worked (Mandarin)", "《矽谷101》：Alpöge 與 Claude 怎麼合作（普通話）"], id: SV101, at: 1781 },
+            ]}
+          />
           <Links
             items={[
               { to: ["concept", "rh", "mirror"], label: ["Alpöge in his own words, on the RH page", "RH 頁上 Alpöge 自己的話"] },
@@ -161,6 +180,8 @@ export default function AiNativeConcept({ section }: { section: string | null })
             items={[
               { label: "Mathematics Genealogy Project: Levent Alpöge (Ph.D. Princeton 2020, advisor Manjul Bhargava)", url: "https://mathgenealogy.com/id.php?id=264243" },
               { label: "Harvard Mathematics: Levent Alpöge, Junior Fellow", url: "https://www.math.harvard.edu/people/alpoge-levent" },
+              { label: 'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)', url: "https://www.youtube.com/watch?v=FMJrEzK1wz4" },
+              { label: "Silicon Valley 101, E262: behind Claude's proof of the Riemann hypothesis (podcast in Mandarin, recorded 24 Nov 2026)", url: "https://www.youtube.com/watch?v=q8RMcxsaMeY" },
             ]}
           />
           </InfoDialog>
@@ -589,6 +610,43 @@ export default function AiNativeConcept({ section }: { section: string | null })
             [["The scarce skill", "稀缺的能力"], ["stamina for details", "對細節的耐力"], ["taste, judgement, quality control", "品味、判斷、品質把關"]],
           ]}
         />
+        <InfoDialog id="learning" label={["Learning with AI: how two mathematicians do it", "用 AI 學習：兩位數學家的做法"]} width="40rem">
+          <P
+            t={[
+              "Training changes, but one thing does not: **understanding is not delivered by reading an answer**, from a textbook or from an AI. Two mathematicians said so in the week after the Riemann announcement.",
+              "訓練方式會改變，但有一件事不會：**理解不是讀一個答案就能得到的**，不管答案來自課本還是 AI。黎曼猜想公告後的那一週，兩位數學家都這麼說。",
+            ]}
+          />
+          <List
+            items={[
+              [
+                '**James Maynard** (Oxford, Fields Medal 2022): it is "incredible to be able to talk through a proof with an AI, maybe to get it to walk you through a simple special case of a proof so you can start to build up your intuition". Then he stops: "I get a lot out of having a short chat with an AI, but then I need to go away and really think about things." Even before AI, "just reading the answer in a textbook never really generated my personal understanding"; only when he "ran into brick walls" did he see "why you make some choices and not other choices". He treats an AI as he treats a brilliant colleague: "okay, stop telling me things now".',
+                "**James Maynard**（牛津大學，2022 年菲爾茲獎）：「能和 AI 一起把一個證明講一遍，真的很不可思議，也許請它帶你走一遍證明的一個簡單特例，讓你開始建立直覺」。然後他就停下來：「和 AI 短短聊一下，我收穫很多，但接著我需要離開，真正去想這些事情。」早在 AI 之前，「光是讀課本裡的答案，從來沒有真正讓我理解」；直到他「撞上一堵堵牆」，才明白「為什麼要做這些選擇，而不是別的」。他對待 AI 就像對待一位很厲害的同事：「好，現在先別再告訴我了」。",
+              ],
+              [
+                '**Sylvia Serfaty** (Sorbonne Université): her main worry is that mathematicians lose their "intellectual muscles" through disuse, and with them the large-scale vision research needs. The remedy is to keep time for unaided thinking, « comme on continue à faire du jogging alors qu\'on a des voitures » ("the way we keep jogging even though we have cars"), and slow time to let ideas settle.',
+                "**Sylvia Serfaty**（索邦大學）：她最擔心的是，數學家因為不用而失去「智力的肌肉」，也跟著失去研究所需要的大格局視野。解方是保留不靠 AI 獨自思考的時間，「就像我們有了汽車，還是繼續慢跑」，以及讓想法慢慢沉澱的時間。",
+              ],
+              [
+                "**And the young.** Maynard: established mathematicians are protected; early-career ones face the short-term disruption, so it is \"incumbent on people who have had the benefit of establishing themselves in the old regime\" to guide them into the new one.",
+                "**還有年輕人。** Maynard：資深的數學家受到保護；剛起步的數學家卻要面對短期的動盪，所以「那些在舊制度裡站穩了腳步的人」有責任帶他們進入新的時代。",
+              ],
+            ]}
+          />
+          <Watch
+            clips={[
+              { label: ["Maynard: a simple special case, then pen and paper", "Maynard：簡單特例，然後紙筆"], id: MAYNARD, at: 917 },
+              { label: ["Maynard: early-career mathematicians", "Maynard：剛起步的數學家"], id: MAYNARD, at: 1048 },
+              { label: ["Serfaty: intellectual muscles, jogging", "Serfaty：智力肌肉、慢跑"], id: SERFATY, at: 1688 },
+            ]}
+          />
+          <P
+            t={[
+              "**This site's reading:** both fit the Go story. Players study with engines and still play their own games; a student can let an agent walk them through a case, then close it and struggle alone. The Chinese is this site's translation.",
+              "**本站的解讀：** 兩人的說法都和圍棋的故事一致。棋手跟著引擎研究，但棋還是自己下；學生可以讓代理帶自己走一遍特例，然後關掉它、自己苦思。中文為本站翻譯。",
+            ]}
+          />
+        </InfoDialog>
         <Sources
           items={[
             {
@@ -596,6 +654,8 @@ export default function AiNativeConcept({ section }: { section: string | null })
               url: "https://doi.org/10.1073/pnas.2214840120",
             },
             { label: "Reservoir, the Lean package index", url: "https://reservoir.lean-lang.org/" },
+            { label: 'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)', url: "https://www.youtube.com/watch?v=FMJrEzK1wz4" },
+            { label: "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ?, with Sylvia Serfaty and François Charles (YouTube, 24 Nov 2026)", url: "https://www.youtube.com/watch?v=OwTbr2XdV28" },
             {
               label: "T. Tao, Unforced Euler singularity, unforced Navier–Stokes singularity, and the generalized Riemann hypothesis (20 Nov 2026)",
               url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
@@ -617,8 +677,8 @@ export default function AiNativeConcept({ section }: { section: string | null })
         </Figure>
         <P
           t={[
-            "**Why the statement gate is the hard one.** The kernel's gate is cheap; the statement gate is not. A formal definition rarely stands alone: a statement about fluids rests on real numbers, derivatives, function spaces and integrals, each built on further layers of Mathlib, and confirming that the whole stack means exactly the object a mathematician or physicist has in mind takes deep expertise in both the mathematics and the library. The Navier–Stokes problem shows how much must be pinned down: the domain (all of ℝ³, or a periodic box), which initial data count (smooth, divergence-free, decaying at infinity), and what counts as a smooth solution with bounded energy, or as a blowup. Change one choice and the statement may become easier, harder or a different problem, while every proof of it still checks. In software this is the costliest kind of bug, a correct program for the wrong specification, found late and expensive to undo.",
-            "**為什麼陳述這道關卡最難。** 核心那道關卡很便宜；陳述那道不是。一個形式化定義很少單獨存在：一條關於流體的陳述，建立在實數、導數、函數空間與積分之上，而每一樣又建立在 Mathlib 更底下的好幾層之上；要確認整疊東西說的，正好就是數學家或物理學家心裡想的那個對象，需要同時精通數學與這個函式庫。Navier–Stokes 問題顯示要釘死的東西有多少：定義域（整個 ℝ³，還是週期性的盒子）、哪些初始資料算數（光滑、無散度、在無窮遠處衰減），以及什麼算是能量有界的光滑解、什麼算爆破。改掉其中一個選擇，陳述就可能變得更容易、更難，或變成另一道題，而它的每個證明照樣通過檢查。在軟體裡，這是代價最高的一種錯誤：為錯的規格寫出正確的程式，發現得晚、改起來貴。",
+            "**Why the statement gate is the hard one.** The kernel's gate is cheap; the statement gate is not. A formal definition rarely stands alone: a statement about fluids rests on real numbers, derivatives, function spaces and integrals, each built on further layers of Mathlib, and confirming that the whole stack means exactly the object a mathematician or physicist has in mind takes deep expertise in both the mathematics and the library. The Navier–Stokes problem shows how much must be pinned down: the domain (all of ℝ³, or a periodic box), which initial data count (smooth, divergence-free, decaying at infinity), and what counts as a smooth solution with bounded energy, or as a blowup. Change one choice and the statement may become easier, harder or a different problem, while every proof of it still checks. In software this is the costliest kind of bug, a correct program for the wrong specification, found late and expensive to undo. Even a first-year theorem shows the trap. Mathlib defines the derivative of a function to be 0 wherever it has none, so its Rolle's theorem (`exists_deriv_eq_zero`) needs no differentiability hypothesis: for $f(x) = |x|$ on $[-1, 1]$ it returns $c = 0$, where the graph has a corner, not a flat tangent. The theorem is true and checked; it simply means less than the Rolle's theorem of a textbook, and a statement built on it can pass every check while saying something other than what its author had in mind.",
+            "**為什麼陳述這道關卡最難。** 核心那道關卡很便宜；陳述那道不是。一個形式化定義很少單獨存在：一條關於流體的陳述，建立在實數、導數、函數空間與積分之上，而每一樣又建立在 Mathlib 更底下的好幾層之上；要確認整疊東西說的，正好就是數學家或物理學家心裡想的那個對象，需要同時精通數學與這個函式庫。Navier–Stokes 問題顯示要釘死的東西有多少：定義域（整個 ℝ³，還是週期性的盒子）、哪些初始資料算數（光滑、無散度、在無窮遠處衰減），以及什麼算是能量有界的光滑解、什麼算爆破。改掉其中一個選擇，陳述就可能變得更容易、更難，或變成另一道題，而它的每個證明照樣通過檢查。在軟體裡，這是代價最高的一種錯誤：為錯的規格寫出正確的程式，發現得晚、改起來貴。連大一的定理都看得出這個陷阱。Mathlib 把函數在不可微處的導數定義為 0，所以它的 Rolle 定理（`exists_deriv_eq_zero`）不需要可微的假設：對 $[-1, 1]$ 上的 $f(x) = |x|$，它給出 $c = 0$，而那裡的圖形是一個尖角，不是水平切線。這條定理是真的，也通過了檢查；它只是比課本上的 Rolle 定理說得少，而建立在它上面的陳述，可以通過每一道檢查，說的卻不是作者心裡想的那件事。",
           ]}
         />
         <Links
@@ -647,8 +707,8 @@ export default function AiNativeConcept({ section }: { section: string | null })
                 "**數學可以變得複雜得多。** 長到任何一個人都扛不動的證明，現在做得出來、也查得了。2026 年 11 月 20 日，陶哲軒除了黎曼猜想的 Lean 證明，還列出一個宣稱的無外力 Navier–Stokes 方程爆破：「技術上人可讀」、已在 Lean 中形式化，但仍需要一份正式、專業寫成的證明；兩者都還沒被消化。它們看起來是一個新時代的開始，而不是結束。",
               ],
               [
-                "**Machine proofs will be translated for people.** The refactor took the RH proof from 17.4 million lines to 113,000 in five days: from beyond any career to within reach of a small team, by the arithmetic of section 5. This site expects machine-to-human translation to follow, though as of 27 November 2026 no mathematician has read even the compact edition through, and the proof written for people is still the next milestone.",
-                "**機器證明會被翻譯給人看。** 重構在五天內把 RH 證明從 1740 萬行變成 11.3 萬行：照第 5 節的算法，從任何人一輩子都讀不完，變成一個小團隊讀得完。本站預期接下來會出現從機器到人類語言的翻譯；不過截至 2026 年 11 月 27 日，還沒有數學家把精簡版從頭讀完，寫給人看的證明仍是下一個里程碑。",
+                "**Machine proofs will be translated for people.** The refactor took the RH proof from 17.4 million lines to 113,000 in five days: from beyond any career to within reach of a small team, by the arithmetic of section 5. This site expects machine-to-human translation to follow, though as of 27 November 2026 no mathematician has read even the compact edition through, and the proof written for people is still the next milestone. Mathematicians sound hopeful: Sylvia Serfaty expects the 250,000 pages of Claude's word-for-word translation to shrink to hundreds, and James Maynard expects to understand the proof within a year or two.",
+                "**機器證明會被翻譯給人看。** 重構在五天內把 RH 證明從 1740 萬行變成 11.3 萬行：照第 5 節的算法，從任何人一輩子都讀不完，變成一個小團隊讀得完。本站預期接下來會出現從機器到人類語言的翻譯；不過截至 2026 年 11 月 27 日，還沒有數學家把精簡版從頭讀完，寫給人看的證明仍是下一個里程碑。數學家們聽起來是樂觀的：Sylvia Serfaty 預期 Claude 那份逐字翻譯的 25 萬頁會縮到幾百頁，James Maynard 預期自己一兩年內就能理解這個證明。",
               ],
               [
                 "**Training and daily work will look very different**, as they did in Go and in programming: less time on details a machine can check, more on direction, statements, review and explanation.",
@@ -663,6 +723,38 @@ export default function AiNativeConcept({ section }: { section: string | null })
             ]}
           />
         </Callout>
+        <InfoDialog id="other-side" label={["The other side: what this position must answer", "另一面：這個立場必須回答的事"]} width="40rem">
+          <List
+            items={[
+              [
+                "**More is not the goal.** François Charles (École normale supérieure, on France Culture, 24 November 2026): « le but de la science ce n'est certainement pas de produire plus de textes plus vite » (\"the aim of science is certainly not to produce more texts faster\"); what matters is \"intellectual work of quality and ambition\". This site agrees: \"more mathematics\" counts only if the taste gates above hold.",
+                "**更多不是目的。** François Charles（巴黎高等師範學院，2026 年 11 月 24 日在法國文化電台）：「科學的目的絕對不是更快地產出更多文字」；重要的是「有品質、有企圖心的智力工作」。本站同意：「更多的數學」只有在上面那幾道品味的關卡守得住時才算數。",
+              ],
+              [
+                "**What gains value.** Sylvia Serfaty, on the same programme: results as such will become easy, and so less valued; what will count is « une vision, un programme de recherche, de poser des questions intéressantes » (\"a vision, a research programme, asking interesting questions\"), new theories and new branches. Mathematicians will be « des sortes de mathématiciens de film de science-fiction, c'est-à-dire qui vont piloter des IA » (\"a kind of science-fiction-film mathematician, people who pilot AIs\").",
+                "**什麼會變得更有價值。** Sylvia Serfaty 在同一個節目裡說：結果本身會變得容易，因此不再那麼被看重；重要的會是「一個願景、一個研究計畫、提出有趣的問題」，新的理論與新的分支。數學家會成為「某種科幻電影裡的數學家，也就是駕駛 AI 的人」。",
+              ],
+            ]}
+          />
+          <Watch
+            clips={[
+              { label: ["Charles: not more texts faster", "Charles：不是更快產出更多文字"], id: SERFATY, at: 1159 },
+              { label: ["Serfaty: vision and questions", "Serfaty：願景與問題"], id: SERFATY, at: 1257 },
+              { label: ["Serfaty: piloting AIs", "Serfaty：駕駛 AI"], id: SERFATY, at: 1285 },
+            ]}
+          />
+          <P
+            t={[
+              "Translations are this site's. None of this refutes the position above; each names a condition it depends on: taste, and questions worth asking.",
+              "譯文為本站翻譯。這些都沒有推翻上面的立場；每一條都點出它所依賴的一個條件：品味，以及值得問的問題。",
+            ]}
+          />
+          <Sources
+            items={[
+              { label: "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ? (YouTube, 24 Nov 2026)", url: "https://www.youtube.com/watch?v=OwTbr2XdV28" },
+            ]}
+          />
+        </InfoDialog>
         <P
           t={[
             "Formalizer is built for that workflow: problems with fixed statements, Lean as the gate, maps for seeing, and the natural-language half kept beside the code.",
