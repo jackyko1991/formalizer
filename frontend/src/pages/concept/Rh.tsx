@@ -319,8 +319,8 @@ const EVENTS: {
       "**證據：** 同一份 Lean 證明，重構過",
     ],
     said: [
-      "Luke Sernau, with colleagues at Anthropic and Claude, posted a refactor of Alpöge's proof: the same five theorem statements (the interface unchanged) in about 76,000 lines of code (compact) or 300,000 (readable, with a reading guide), against 17 million. Independent checkers accepted both editions within a day (section 2). Its README: no mathematician has read it through. Machines are now helping with digestion, not only with search.",
-      "Luke Sernau 與 Anthropic 的同事、以及 Claude 一起，貼出 Alpöge 證明的重構版：同樣五條定理陳述（介面不變），精簡版約 7.6 萬行程式碼、可讀版約 30 萬行（附閱讀指南），原本是 1700 萬行。一天之內，兩個版本都被獨立的檢查器接受（第 2 節）。它的 README 說：還沒有數學家把它從頭讀完。機器現在不只幫忙搜尋，也開始幫忙消化。",
+      "Luke Sernau, with colleagues at Anthropic and Claude, posted a refactor of Alpöge's proof: the same five theorem statements (the interface unchanged) in about 76,000 lines of code (compact) or 300,000 (readable, with a reading guide), against 17 million. Independent checkers accepted both editions within a day (section 2, \"Version by version\"). Its README: no mathematician has read it through. Machines are now helping with digestion, not only with search.",
+      "Luke Sernau 與 Anthropic 的同事、以及 Claude 一起，貼出 Alpöge 證明的重構版：同樣五條定理陳述（介面不變），精簡版約 7.6 萬行程式碼、可讀版約 30 萬行（附閱讀指南），原本是 1700 萬行。一天之內，兩個版本都被獨立的檢查器接受（第 2 節「一版一版來看」）。它的 README 說：還沒有數學家把它從頭讀完。機器現在不只幫忙搜尋，也開始幫忙消化。",
     ],
     chip: [
       "human checking is slow; machine help is arriving",
@@ -350,8 +350,8 @@ const EVENTS: {
       "**James Maynard**（牛津大學，2022 年菲爾茲獎）",
     ],
     said: [
-      'On Numberphile: "I\'m confident that it\'s been done", and "now the key bottleneck is in human understanding". He found inside it a "remarkably simple" new proof of Deligne\'s theorem, and expects to understand the whole proof in a year or two (section 2).',
-      "在 Numberphile：「我有信心這已經完成了」，以及「現在關鍵的瓶頸在人的理解」。他在裡面發現一個「出奇簡單」的 Deligne 定理新證明，並預期一兩年內能理解整個證明（第 2 節）。",
+      'On Numberphile: "I\'m confident that it\'s been done", and "now the key bottleneck is in human understanding". He found inside it a "remarkably simple" new proof of Deligne\'s theorem, and expects to understand the whole proof in a year or two (section 2, "How digested is it?").',
+      "在 Numberphile：「我有信心這已經完成了」，以及「現在關鍵的瓶頸在人的理解」。他在裡面發現一個「出奇簡單」的 Deligne 定理新證明，並預期一兩年內能理解整個證明（第 2 節「消化到什麼程度？」）。",
     ],
     chip: ["understanding is the bottleneck", "瓶頸在理解"],
     clips: [
@@ -376,8 +376,8 @@ const EVENTS: {
       "**證據：** 一份 45 頁、寫給人看的大綱",
     ],
     said: [
-      "Michael Rubinstein (Waterloo) posts an outline of the shortened proof, written with Claude, Codex and Gemini in classical language: the reduction of RH to three theorems of the Lean development is proved in the paper, those three are only outlined (section 2). Digestion has begun, with machines helping on both sides.",
-      "Michael Rubinstein（滑鐵盧）貼出縮短版證明的大綱，與 Claude、Codex 和 Gemini 一起用古典語言寫成：從 RH 化約到 Lean 證明裡三條定理的那一段，在文中有證明；那三條定理只勾勒了大概（第 2 節）。消化已經開始，而兩邊都有機器在幫忙。",
+      "Michael Rubinstein (Waterloo) posts an outline of the shortened proof, written with Claude, Codex and Gemini in classical language: the reduction of RH to three theorems of the Lean development is proved in the paper, those three are only outlined (section 2, \"Version by version\"). Digestion has begun, with machines helping on both sides.",
+      "Michael Rubinstein（滑鐵盧）貼出縮短版證明的大綱，與 Claude、Codex 和 Gemini 一起用古典語言寫成：從 RH 化約到 Lean 證明裡三條定理的那一段，在文中有證明；那三條定理只勾勒了大概（第 2 節「一版一版來看」）。消化已經開始，而兩邊都有機器在幫忙。",
     ],
     chip: [
       "human checking is slow; machine help is arriving",
@@ -1353,200 +1353,249 @@ export default function RhConcept({ section }: { section: string | null }) {
       <Section page={PAGE} id="architecture" n={2} title={SECTIONS[1].title}>
         <P
           t={[
-            "Think of it as an assembly line with two lanes: people at both ends, machines in the middle. Step through it:",
-            "把它想成一條有兩條跑道的生產線：人在兩端，機器在中間。一步一步看：",
+            "Three views of the same proof, one per tab: who does what, how far people have digested it, and how it has changed since it was published.",
+            "同一份證明的三個角度，一個分頁一個：誰做什麼、人消化到什麼程度，以及它公開以來怎麼變。",
           ]}
         />
-        <Figure
-          caption={[
-            "The work travels from people to machines and back. The two ends (choosing the question and writing the statement; digesting and explaining) are people's; the middle (search, and three of the four gates) is machines'.",
-            "工作從人流到機器，再流回人。兩端（選題與寫陳述；消化與解說）屬於人；中間（搜尋，以及四道關卡中的三道）屬於機器。",
-          ]}
-        >
-          <ProofArchitecture />
-        </Figure>
-        <P
-          t={[
-            "The case: Levent Alpöge, a mathematician at Anthropic, posted a short note on 20 November 2026 saying that he and Claude had proved RH and GRH for Dirichlet *L*-functions, with the proof in Lean. A community repository re-checked it from scratch, and on 21 November 2026 the Lean and Mathlib communities certified the statement and the proof. Stage by stage, here is who does what:",
-            "案例：Anthropic 的數學家 Levent Alpöge 在 2026 年 11 月 20 日發布一份簡短說明，表示他與 Claude 證明了 RH 以及 Dirichlet *L* 函數的 GRH，證明以 Lean 寫成。社群的一個儲存庫從頭重驗了它，2026 年 11 月 21 日 Lean 與 Mathlib 社群認證了陳述與證明。逐階段來看誰做什麼：",
-          ]}
-        />
-        <Table
-          head={[
-            ["Stage", "階段"],
-            ["Where people are irreplaceable", "人無法取代的地方"],
-            ["Where machines are irreplaceable", "機器無法取代的地方"],
-          ]}
-          rows={[
-            [
-              ["Statement", "陳述"],
-              [
-                "Deciding that the Lean says what Riemann meant",
-                "判斷 Lean 說的就是黎曼的意思",
-              ],
-              [
-                "Nothing: a typechecker cannot know your intention",
-                "沒有：型別檢查器無法知道你的意圖",
-              ],
-            ],
-            [
-              ["Search", "搜尋"],
-              [
-                "Choosing directions, splitting, knowing when to stop",
-                "選方向、拆問題、知道何時停",
-              ],
-              [
-                "Trying millions of steps; producing an artefact no team could type",
-                "嘗試上百萬步；產出任何團隊都打不完的成品",
-              ],
-            ],
-            [
-              ["Gates", "關卡"],
-              [
-                "Q1, and deciding what the check may trust",
-                "Q1，以及決定檢查可以信任什麼",
-              ],
-              [
-                "Q2–Q4: replaying every step exactly, again and again, on independent kernels",
-                "Q2–Q4：在獨立核心上精確地、一再地重播每一步",
-              ],
-            ],
-            [
-              ["Digestion", "消化"],
-              [
-                "Finding the idea, judging what is new and what it is for",
-                "找出想法，判斷新在哪裡、有什麼用",
-              ],
-              [
-                "Re-checking every shortened or rewritten piece for free",
-                "免費重驗每一段縮短或改寫過的內容",
-              ],
-            ],
-          ]}
-        />
-        <Sub
-          t={[
-            "How digested is it? Tao's ladder",
-            "消化到什麼程度？陶哲軒的階梯",
-          ]}
-        />
-        <P
-          t={[
-            "Checked by a machine and understood by people are two different ladders, and a result can be high on one and low on the other.",
-            "被機器檢查與被人理解是兩把不同的梯子，一個結果可能在一把爬得很高，在另一把才剛起步。",
-          ]}
-        />
-        <Figure
-          caption={[
-            "Machine-checked is one axis; digested is another. A result can be far along the first and barely started on the second.",
-            "被機器檢查是一條軸；被消化是另一條。一個結果可能在第一條走得很遠，第二條才剛開始。",
-          ]}
-        >
-          <DigestionLadder />
-        </Figure>
-        <P
-          t={[
-            'On 20 November 2026 Terence Tao listed three new results "in decreasing order of how \\"digested\\" the results currently are": an Euler blowup (a human-readable proof, also formalized in Lean), a Navier–Stokes blowup ("technically human-readable", with a Lean formalization, but needing a proper, professionally written proof), and Alpöge\'s GRH, "an (enormous) Lean-only proof". He gives no verdict on correctness, and expects "the digestion process will take some time".',
-            "陶哲軒在 2026 年 11 月 20 日把三個新結果「依目前被『消化』的程度由高到低」排列：Euler 爆破（有人可讀的證明，也已在 Lean 中形式化）、Navier–Stokes 爆破（「技術上人可讀」，有 Lean 形式化，但還需要一份正式、專業寫成的證明），以及 Alpöge 的 GRH：「一個（巨大的）只有 Lean 的證明」。他沒有對正確性下判斷，並預期「消化的過程需要一些時間」。",
-          ]}
-        />
-        <P
-          t={[
-            'The first rungs of digestion have been climbed. James Maynard (Oxford, Fields Medal 2022, a specialist in primes) said on Numberphile on 27 November 2026 that he is "confident that it\'s been done". The proof combines "very deep algebraic and arithmetic ideas" with "very serious analytic ingredients", as he had always expected a proof would. Inside it he found a "remarkably simple", more concrete new proof of Deligne\'s theorem (the Riemann hypothesis part of the Weil conjectures, RH\'s analogue over finite fields), something "various mathematicians had tried quite hard to produce". To him it "seems to be much more on the extraordinary end": "no one was really close to this". He expects to understand the whole proof "maybe in a year\'s time, maybe it\'ll take me two years".',
-            "消化的頭幾階已經有人爬上去了。James Maynard（牛津大學，2022 年菲爾茲獎，專研質數）2026 年 11 月 27 日在 Numberphile 上說，他「有信心這已經完成了」。這個證明結合了「非常深的代數與算術想法」和「非常紮實的分析成分」，正如他一直預期的那樣。他在裡面發現一個「出奇簡單」、更具體的 Deligne 定理新證明（Weil 猜想中的黎曼猜想部分，也就是 RH 在有限域上的類比），這是「好幾位數學家都很努力想做出來」的東西。他覺得這「更接近非凡的那一端」：「沒有人真的接近這個」。他預期自己能理解整個證明，「也許一年，也許要兩年」。（中文為本站翻譯。）",
-          ]}
-        />
-        <Watch
-          clips={[
+        <CardTabs
+          testid="rh-architecture-tabs"
+          tabs={[
             {
-              label: ["confident it has been done", "有信心已經完成"],
-              id: MAYNARD,
-              at: 228,
+              id: "roles",
+              label: ["Who does what", "誰做什麼"],
+              body: (
+                <>
+                  <P
+                    t={[
+                      "Think of it as an assembly line with two lanes: people at both ends, machines in the middle. Step through it:",
+                      "把它想成一條有兩條跑道的生產線：人在兩端，機器在中間。一步一步看：",
+                    ]}
+                  />
+                  <Figure
+                    caption={[
+                      "The work travels from people to machines and back. The two ends (choosing the question and writing the statement; digesting and explaining) are people's; the middle (search, and three of the four gates) is machines'.",
+                      "工作從人流到機器，再流回人。兩端（選題與寫陳述；消化與解說）屬於人；中間（搜尋，以及四道關卡中的三道）屬於機器。",
+                    ]}
+                  >
+                    <ProofArchitecture />
+                  </Figure>
+                  <P
+                    t={[
+                      "The case: Levent Alpöge, a mathematician at Anthropic, posted a short note on 20 November 2026 saying that he and Claude had proved RH and GRH for Dirichlet *L*-functions, with the proof in Lean. A community repository re-checked it from scratch, and on 21 November 2026 the Lean and Mathlib communities certified the statement and the proof. Stage by stage, here is who does what:",
+                      "案例：Anthropic 的數學家 Levent Alpöge 在 2026 年 11 月 20 日發布一份簡短說明，表示他與 Claude 證明了 RH 以及 Dirichlet *L* 函數的 GRH，證明以 Lean 寫成。社群的一個儲存庫從頭重驗了它，2026 年 11 月 21 日 Lean 與 Mathlib 社群認證了陳述與證明。逐階段來看誰做什麼：",
+                    ]}
+                  />
+                  <Table
+                    head={[
+                      ["Stage", "階段"],
+                      ["Where people are irreplaceable", "人無法取代的地方"],
+                      [
+                        "Where machines are irreplaceable",
+                        "機器無法取代的地方",
+                      ],
+                    ]}
+                    rows={[
+                      [
+                        ["Statement", "陳述"],
+                        [
+                          "Deciding that the Lean says what Riemann meant",
+                          "判斷 Lean 說的就是黎曼的意思",
+                        ],
+                        [
+                          "Nothing: a typechecker cannot know your intention",
+                          "沒有：型別檢查器無法知道你的意圖",
+                        ],
+                      ],
+                      [
+                        ["Search", "搜尋"],
+                        [
+                          "Choosing directions, splitting, knowing when to stop",
+                          "選方向、拆問題、知道何時停",
+                        ],
+                        [
+                          "Trying millions of steps; producing an artefact no team could type",
+                          "嘗試上百萬步；產出任何團隊都打不完的成品",
+                        ],
+                      ],
+                      [
+                        ["Gates", "關卡"],
+                        [
+                          "Q1, and deciding what the check may trust",
+                          "Q1，以及決定檢查可以信任什麼",
+                        ],
+                        [
+                          "Q2–Q4: replaying every step exactly, again and again, on independent kernels",
+                          "Q2–Q4：在獨立核心上精確地、一再地重播每一步",
+                        ],
+                      ],
+                      [
+                        ["Digestion", "消化"],
+                        [
+                          "Finding the idea, judging what is new and what it is for",
+                          "找出想法，判斷新在哪裡、有什麼用",
+                        ],
+                        [
+                          "Re-checking every shortened or rewritten piece for free",
+                          "免費重驗每一段縮短或改寫過的內容",
+                        ],
+                      ],
+                    ]}
+                  />
+                  <Sources
+                    items={[
+                      {
+                        label: "L. Alpöge, the note (alpo.ge)",
+                        url: "https://alpo.ge/remark.pdf",
+                      },
+                      {
+                        label:
+                          "leanprover-community/riemann-hypothesis (the re-check)",
+                        url: "https://github.com/leanprover-community/riemann-hypothesis",
+                      },
+                      {
+                        label:
+                          "Lean and Mathlib communities, joint statement: the Riemann hypothesis (21 Nov 2026)",
+                        url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+                      },
+                      {
+                        label:
+                          "A. Sutherland, an independent build and check of the proof (MIT, updated 22 Nov 2026)",
+                        url: "https://math.mit.edu/~drew/grh/",
+                      },
+                      {
+                        label:
+                          'K. Buzzard, "...and the proof is checked in Lean" (Xena, 12 Nov 2026)',
+                        url: "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+                      },
+                      {
+                        label:
+                          "Scientific American: Anthropic mathematician claims to prove Riemann hypothesis (20 Nov 2026)",
+                        url: "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/",
+                      },
+                    ]}
+                  />
+                </>
+              ),
             },
             {
-              label: [
-                "the new proof of Deligne's theorem",
-                "Deligne 定理的新證明",
-              ],
-              id: MAYNARD,
-              at: 314,
+              id: "digested",
+              label: ["How digested is it?", "消化到什麼程度？"],
+              body: (
+                <>
+                  <P
+                    t={[
+                      "Checked by a machine and understood by people are two different ladders, and a result can be high on one and low on the other.",
+                      "被機器檢查與被人理解是兩把不同的梯子，一個結果可能在一把爬得很高，在另一把才剛起步。",
+                    ]}
+                  />
+                  <Figure
+                    caption={[
+                      "Machine-checked is one axis; digested is another. A result can be far along the first and barely started on the second.",
+                      "被機器檢查是一條軸；被消化是另一條。一個結果可能在第一條走得很遠，第二條才剛開始。",
+                    ]}
+                  >
+                    <DigestionLadder />
+                  </Figure>
+                  <P
+                    t={[
+                      'On 20 November 2026 Terence Tao listed three new results "in decreasing order of how \\"digested\\" the results currently are": an Euler blowup (a human-readable proof, also formalized in Lean), a Navier–Stokes blowup ("technically human-readable", with a Lean formalization, but needing a proper, professionally written proof), and Alpöge\'s GRH, "an (enormous) Lean-only proof". He gives no verdict on correctness, and expects "the digestion process will take some time".',
+                      "陶哲軒在 2026 年 11 月 20 日把三個新結果「依目前被『消化』的程度由高到低」排列：Euler 爆破（有人可讀的證明，也已在 Lean 中形式化）、Navier–Stokes 爆破（「技術上人可讀」，有 Lean 形式化，但還需要一份正式、專業寫成的證明），以及 Alpöge 的 GRH：「一個（巨大的）只有 Lean 的證明」。他沒有對正確性下判斷，並預期「消化的過程需要一些時間」。",
+                    ]}
+                  />
+                  <Sub t={["Since then", "此後"]} />
+                  <P
+                    t={[
+                      '**27 November: the first rungs.** The first rungs of digestion have been climbed. James Maynard (Oxford, Fields Medal 2022, a specialist in primes) said on Numberphile on 27 November 2026 that he is "confident that it\'s been done". The proof combines "very deep algebraic and arithmetic ideas" with "very serious analytic ingredients", as he had always expected a proof would. Inside it he found a "remarkably simple", more concrete new proof of Deligne\'s theorem (the Riemann hypothesis part of the Weil conjectures, RH\'s analogue over finite fields), something "various mathematicians had tried quite hard to produce". To him it "seems to be much more on the extraordinary end": "no one was really close to this". He expects to understand the whole proof "maybe in a year\'s time, maybe it\'ll take me two years".',
+                      "**11 月 27 日：頭幾階。** 消化的頭幾階已經有人爬上去了。James Maynard（牛津大學，2022 年菲爾茲獎，專研質數）2026 年 11 月 27 日在 Numberphile 上說，他「有信心這已經完成了」。這個證明結合了「非常深的代數與算術想法」和「非常紮實的分析成分」，正如他一直預期的那樣。他在裡面發現一個「出奇簡單」、更具體的 Deligne 定理新證明（Weil 猜想中的黎曼猜想部分，也就是 RH 在有限域上的類比），這是「好幾位數學家都很努力想做出來」的東西。他覺得這「更接近非凡的那一端」：「沒有人真的接近這個」。他預期自己能理解整個證明，「也許一年，也許要兩年」。（中文為本站翻譯。）",
+                    ]}
+                  />
+                  <Watch
+                    clips={[
+                      {
+                        label: ["confident it has been done", "有信心已經完成"],
+                        id: MAYNARD,
+                        at: 228,
+                      },
+                      {
+                        label: [
+                          "the new proof of Deligne's theorem",
+                          "Deligne 定理的新證明",
+                        ],
+                        id: MAYNARD,
+                        at: 314,
+                      },
+                      {
+                        label: ["no one was close", "沒有人接近"],
+                        id: MAYNARD,
+                        at: 384,
+                      },
+                      {
+                        label: ["a year or two", "一兩年"],
+                        id: MAYNARD,
+                        at: 802,
+                      },
+                    ]}
+                  />
+                  <P
+                    t={[
+                      '**1 December: the ladder before Congress.** On 1 December 2026 Tao testified to the US House Science Committee\'s Subcommittee on Research and Technology. His written testimony names none of the three results, but describes the gap between the two ladders as the problem of the moment: "the answers flood in first, but the understanding of where these answers came from, how they connect with the rest of the subject, and which promising new directions they open up, is now lagging behind significantly." He asks for more people "with the training and talent to explain, audit, and control AI systems". The AI-native mathematics page quotes it at more length.',
+                      "**12 月 1 日：這把梯子到了國會。** 2026 年 12 月 1 日，陶哲軒在美國眾議院科學、太空與科技委員會的研究與科技小組委員會作證。他的書面證詞沒有點名這三個結果中的任何一個，卻把兩把梯子之間的落差說成當下的問題：「答案先湧進來，但對這些答案從何而來、如何與這門學科的其他部分相連、又開啟了哪些有希望的新方向的理解，現在明顯落後。」他呼籲培養更多「具備解釋、稽核與控制 AI 系統之訓練與才能」的人。AI 原生數學頁有更完整的引述。",
+                    ]}
+                  />
+                  <Sources
+                    items={[
+                      {
+                        label:
+                          "T. Tao, Unforced Euler singularity, unforced Navier–Stokes singularity, and the generalized Riemann hypothesis (20 Nov 2026)",
+                        url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+                      },
+                      {
+                        label:
+                          'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)',
+                        url: "https://www.youtube.com/watch?v=FMJrEzK1wz4",
+                      },
+                      {
+                        label:
+                          "T. Tao, written testimony to the House Subcommittee on Research and Technology (1 Dec 2026, PDF)",
+                        url: "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
+                      },
+                    ]}
+                  />
+                </>
+              ),
             },
-            { label: ["no one was close", "沒有人接近"], id: MAYNARD, at: 384 },
-            { label: ["a year or two", "一兩年"], id: MAYNARD, at: 802 },
-          ]}
-        />
-        <P
-          t={[
-            '**Update, 3 December: the ladder before Congress.** On 1 December 2026 Tao testified to the US House Science Committee\'s Subcommittee on Research and Technology. His written testimony names none of the three results, but describes the gap between the two ladders as the problem of the moment: "the answers flood in first, but the understanding of where these answers came from, how they connect with the rest of the subject, and which promising new directions they open up, is now lagging behind significantly." He asks for more people "with the training and talent to explain, audit, and control AI systems". The AI-native mathematics page quotes it at more length.',
-            "**12 月 3 日更新：這把梯子到了國會。** 2026 年 12 月 1 日，陶哲軒在美國眾議院科學、太空與科技委員會的研究與科技小組委員會作證。他的書面證詞沒有點名這三個結果中的任何一個，卻把兩把梯子之間的落差說成當下的問題：「答案先湧進來，但對這些答案從何而來、如何與這門學科的其他部分相連、又開啟了哪些有希望的新方向的理解，現在明顯落後。」他呼籲培養更多「具備解釋、稽核與控制 AI 系統之訓練與才能」的人。AI 原生數學頁有更完整的引述。",
-          ]}
-        />
-        <Sub t={["The proof, version by version", "這份證明，一版一版來看"]} />
-        <ProofVersions />
-        <Sources
-          items={[
             {
-              label: "L. Alpöge, the note (alpo.ge)",
-              url: "https://alpo.ge/remark.pdf",
-            },
-            {
-              label:
-                "L. Sernau et al., lsernau/grh-lean: a shorter Lean proof, readable and compact editions (25 Nov 2026)",
-              url: "https://github.com/lsernau/grh-lean",
-            },
-            {
-              label:
-                "A. Sutherland, checks of the shorter proof, both editions (MIT, updated 27 Nov 2026)",
-              url: "https://math.mit.edu/~drew/shortgrh/",
-            },
-            {
-              label:
-                "M. Rubinstein, the Alpöge/Claude proof: checks of the original and of the compact edition (Waterloo)",
-              url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
-            },
-            {
-              label: "leanprover-community/riemann-hypothesis (the re-check)",
-              url: "https://github.com/leanprover-community/riemann-hypothesis",
-            },
-            {
-              label:
-                "Lean and Mathlib communities, joint statement: the Riemann hypothesis (21 Nov 2026)",
-              url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
-            },
-            {
-              label:
-                "A. Sutherland, an independent build and check of the proof (MIT, updated 22 Nov 2026)",
-              url: "https://math.mit.edu/~drew/grh/",
-            },
-            {
-              label:
-                'K. Buzzard, "...and the proof is checked in Lean" (Xena, 12 Nov 2026)',
-              url: "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
-            },
-            {
-              label:
-                "T. Tao, Unforced Euler singularity, unforced Navier–Stokes singularity, and the generalized Riemann hypothesis (20 Nov 2026)",
-              url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
-            },
-            {
-              label:
-                'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)',
-              url: "https://www.youtube.com/watch?v=FMJrEzK1wz4",
-            },
-            {
-              label:
-                "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ?, with Sylvia Serfaty and François Charles (YouTube, 24 Nov 2026)",
-              url: "https://www.youtube.com/watch?v=OwTbr2XdV28",
-            },
-            {
-              label:
-                "T. Tao, written testimony to the House Subcommittee on Research and Technology (1 Dec 2026, PDF)",
-              url: "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
-            },
-            {
-              label:
-                "Scientific American: Anthropic mathematician claims to prove Riemann hypothesis (20 Nov 2026)",
-              url: "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/",
+              id: "versions",
+              label: ["Version by version", "一版一版來看"],
+              body: (
+                <>
+                  <ProofVersions />
+                  <Sources
+                    items={[
+                      {
+                        label:
+                          "L. Sernau et al., lsernau/grh-lean: a shorter Lean proof, readable and compact editions (25 Nov 2026)",
+                        url: "https://github.com/lsernau/grh-lean",
+                      },
+                      {
+                        label:
+                          "A. Sutherland, checks of the shorter proof, both editions (MIT, updated 27 Nov 2026)",
+                        url: "https://math.mit.edu/~drew/shortgrh/",
+                      },
+                      {
+                        label:
+                          "M. Rubinstein, the Alpöge/Claude proof: checks of the original and of the compact edition (Waterloo)",
+                        url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+                      },
+                      {
+                        label:
+                          "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ?, with Sylvia Serfaty and François Charles (YouTube, 24 Nov 2026)",
+                        url: "https://www.youtube.com/watch?v=OwTbr2XdV28",
+                      },
+                    ]}
+                  />
+                </>
+              ),
             },
           ]}
         />
@@ -1597,8 +1646,8 @@ export default function RhConcept({ section }: { section: string | null }) {
                   >
                     <P
                       t={[
-                        "This site treats a proof as two mirrored streams, a natural-language proof for people and a Lean proof for the machine, linked step by step (a stated position, not a consensus). Seen that way, **as of 22 November 2026** each claim has one stream and is missing the other: Alpöge's is the Lean stream only, 17,374,215 lines, now certified by the Lean and Mathlib communities (21 November 2026), with the natural-language proof still owed; Masullo's is the natural-language stream only, with no Lean. **Update, 27 November:** both missing streams have begun. Alpöge's Lean now also exists as a 76,000-line refactor with a reading guide (section 2), still Lean, not yet a proof for people; Masullo's draft is being formalized by a crowd, which has reached its main step (the third tab).",
-                        "本站把一個證明看成兩條互為鏡像的流：寫給人看的自然語言證明，和寫給機器看的 Lean 證明，兩者一步一步相連（這是本站的立場，不是共識）。這樣看，**截至 2026 年 11 月 22 日**，兩個宣稱各只有一條、缺了另一條：Alpöge 的只有 Lean 這一條，17,374,215 行，已由 Lean 與 Mathlib 社群認證（2026 年 11 月 21 日），自然語言證明則還欠著；Masullo 的只有自然語言這一條，沒有 Lean。**11 月 27 日更新：**兩邊缺的那條流都已開始。Alpöge 的 Lean 現在也有一份 7.6 萬行、附閱讀指南的重構版（第 2 節），但仍是 Lean，還不是寫給人看的證明；Masullo 的草稿正由一群人形式化，已經走到它的主要步驟（第三個分頁）。",
+                        "This site treats a proof as two mirrored streams, a natural-language proof for people and a Lean proof for the machine, linked step by step (a stated position, not a consensus). Seen that way, **as of 22 November 2026** each claim has one stream and is missing the other: Alpöge's is the Lean stream only, 17,374,215 lines, now certified by the Lean and Mathlib communities (21 November 2026), with the natural-language proof still owed; Masullo's is the natural-language stream only, with no Lean. **Update, 27 November:** both missing streams have begun. Alpöge's Lean now also exists as a 76,000-line refactor with a reading guide (section 2, \"Version by version\"), still Lean, not yet a proof for people; Masullo's draft is being formalized by a crowd, which has reached its main step (the third tab).",
+                        "本站把一個證明看成兩條互為鏡像的流：寫給人看的自然語言證明，和寫給機器看的 Lean 證明，兩者一步一步相連（這是本站的立場，不是共識）。這樣看，**截至 2026 年 11 月 22 日**，兩個宣稱各只有一條、缺了另一條：Alpöge 的只有 Lean 這一條，17,374,215 行，已由 Lean 與 Mathlib 社群認證（2026 年 11 月 21 日），自然語言證明則還欠著；Masullo 的只有自然語言這一條，沒有 Lean。**11 月 27 日更新：**兩邊缺的那條流都已開始。Alpöge 的 Lean 現在也有一份 7.6 萬行、附閱讀指南的重構版（第 2 節「一版一版來看」），但仍是 Lean，還不是寫給人看的證明；Masullo 的草稿正由一群人形式化，已經走到它的主要步驟（第三個分頁）。",
                       ]}
                     />
                   </Callout>

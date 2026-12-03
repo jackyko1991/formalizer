@@ -300,7 +300,7 @@ export default function AiNativeConcept({ section }: { section: string | null })
         />
         <Links
           items={[
-            { to: ["concept", "rh", "architecture"], label: ["The RH proof, version by version", "RH 證明，一版一版來看"] },
+            { to: ["concept", "rh", "architecture"], label: ["The RH proof, version by version (RH page, section 2, third tab)", "RH 證明，一版一版來看（RH 頁第 2 節，第三個分頁）"] },
             { to: ["concept", "method", "plan"], label: ["A plan made of sorrys", "用 sorry 搭出計畫"] },
           ]}
         />
@@ -832,7 +832,7 @@ export default function AiNativeConcept({ section }: { section: string | null })
         <Links
           items={[
             { to: ["concept", "rh"], label: ["The Riemann case: AI + human, step by step", "黎曼案例：AI + 人，一步一步看"] },
-            { to: ["concept", "rh", "architecture"], label: ["Tao's digestion ladder, on the RH page", "RH 頁上陶哲軒的消化階梯"] },
+            { to: ["concept", "rh", "architecture"], label: ["Tao's digestion ladder (RH page, section 2, second tab)", "陶哲軒的消化階梯（RH 頁第 2 節，第二個分頁）"] },
             { to: ["concept", "views", "stance"], label: ["Where Formalizer stands", "Formalizer 的立場"] },
             { to: ["problems", "research"], label: ["Try it: the research workspace", "動手試：研究工作區"] },
           ]}
