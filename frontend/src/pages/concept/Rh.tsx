@@ -1475,6 +1475,12 @@ export default function RhConcept({ section }: { section: string | null }) {
             { label: ["a year or two", "一兩年"], id: MAYNARD, at: 802 },
           ]}
         />
+        <P
+          t={[
+            '**Update, 3 December: the ladder before Congress.** On 1 December 2026 Tao testified to the US House Science Committee\'s Subcommittee on Research and Technology. His written testimony names none of the three results, but describes the gap between the two ladders as the problem of the moment: "the answers flood in first, but the understanding of where these answers came from, how they connect with the rest of the subject, and which promising new directions they open up, is now lagging behind significantly." He asks for more people "with the training and talent to explain, audit, and control AI systems". The AI-native mathematics page quotes it at more length.',
+            "**12 月 3 日更新：這把梯子到了國會。** 2026 年 12 月 1 日，陶哲軒在美國眾議院科學、太空與科技委員會的研究與科技小組委員會作證。他的書面證詞沒有點名這三個結果中的任何一個，卻把兩把梯子之間的落差說成當下的問題：「答案先湧進來，但對這些答案從何而來、如何與這門學科的其他部分相連、又開啟了哪些有希望的新方向的理解，現在明顯落後。」他呼籲培養更多「具備解釋、稽核與控制 AI 系統之訓練與才能」的人。AI 原生數學頁有更完整的引述。",
+          ]}
+        />
         <Sub t={["The proof, version by version", "這份證明，一版一版來看"]} />
         <ProofVersions />
         <Sources
@@ -1531,6 +1537,11 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ?, with Sylvia Serfaty and François Charles (YouTube, 24 Nov 2026)",
               url: "https://www.youtube.com/watch?v=OwTbr2XdV28",
+            },
+            {
+              label:
+                "T. Tao, written testimony to the House Subcommittee on Research and Technology (1 Dec 2026, PDF)",
+              url: "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
             },
             {
               label:

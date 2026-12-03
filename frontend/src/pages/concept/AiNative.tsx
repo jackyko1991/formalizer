@@ -699,6 +699,62 @@ export default function AiNativeConcept({ section }: { section: string | null })
             { to: ["concept", "method", "comparator"], label: ["Comparator: is it the right theorem?", "Comparator：證的是對的定理嗎？"] },
           ]}
         />
+        <Callout kind="note" title={["Before Congress: Terence Tao, 1 December 2026", "在美國國會：陶哲軒，2026 年 12 月 1 日"]}>
+          <P
+            t={[
+              "On 1 December 2026 Terence Tao (UCLA, Fields Medal 2006) testified to the US House Science Committee's Subcommittee on Research and Technology, at a hearing titled \"Innovation at Work: How Artificial Intelligence Is Improving American Lives and Advancing Discovery\". He was one of four witnesses and the only mathematician. His three-page written testimony describes the shift this page describes, as seen by someone it is happening to:",
+              "2026 年 12 月 1 日，陶哲軒（UCLA，2006 年菲爾茲獎）在美國眾議院科學、太空與科技委員會的研究與科技小組委員會作證，聽證會題為「工作中的創新：人工智慧如何改善美國人的生活並推進發現」。他是四位證人之一，也是唯一的數學家。他三頁的書面證詞描述的，正是本頁所談的轉變，只是出自一位正身處其中的人：",
+            ]}
+          />
+          <List
+            items={[
+              [
+                "**The scale.** \"Many challenging and long-standing open problems in mathematics have now been solved by AI agents, often with minimal domain expertise required by the humans running them.\"",
+                "**規模。**「數學中許多困難而懸而未決已久的問題，現在已經由 AI 代理解決，而操作它們的人往往只需要極少的領域專業。」",
+              ],
+              [
+                "**Understanding comes last (section 5).** \"Traditionally, deep understanding was the prerequisite to solving difficult mathematical problems. With powerful AI, the situation is now inverted: the answers flood in first, but the understanding of where these answers came from, how they connect with the rest of the subject, and which promising new directions they open up, is now lagging behind significantly.\"",
+                "**理解排在最後（第 5 節）。**「傳統上，深刻的理解是解決困難數學問題的前提。有了強大的 AI，情況如今反了過來：答案先湧進來，但對這些答案從何而來、如何與這門學科的其他部分相連、又開啟了哪些有希望的新方向的理解，現在明顯落後。」",
+              ],
+              [
+                "**The kernel's gate.** \"AI excels at verifiable tasks, such as mathematical problem solving, where one can rapidly and reliably check if the task was completed correctly.\" Where there is no such check, he warns, \"AI may take dangerous shortcuts when used blindly.\"",
+                "**核心這道關卡。**「AI 擅長可驗證的任務，例如數學解題，在那裡人可以快速而可靠地檢查任務是否正確完成。」他警告，在沒有這種檢查的地方，「AI 若被盲目使用，可能會走危險的捷徑。」",
+              ],
+              [
+                "**The statement gate (above).** \"The bottleneck is no longer raw speed or performance; it is the ability to interpret, validate, and deeply understand the tools themselves, as well as the precise objectives we are tasking these tools with.\"",
+                "**陳述這道關卡（見上）。**「瓶頸不再是原始的速度或效能；而是詮釋、驗證並深刻理解這些工具本身的能力，以及我們交給這些工具的精確目標。」",
+              ],
+              [
+                "**What he asks for.** To \"vastly increase the pool of people with the training and talent to explain, audit, and control AI systems\"; \"strenuous testing and regulation of new models and capabilities\", the expertise of federal science labs, and fundamental research; and reestablishing the Office of Technology Assessment so that lawmakers get expert advice \"from scientists and mathematicians serving the public interest\".",
+                "**他的請求。**「大幅擴大具備解釋、稽核與控制 AI 系統之訓練與才能的人才庫」；「對新模型與新能力進行嚴格的測試與規範」、運用聯邦科學實驗室的專業、支持基礎研究；並重新設立技術評估辦公室（Office of Technology Assessment），讓立法者能得到「為公共利益服務的科學家與數學家」的專業建議。",
+              ],
+            ]}
+          />
+          <P
+            t={[
+              "He is more cautious than this page. He calls mathematics \"a cautionary tale on the unintended consequences of rapid AI deployment\", notes that students turn to AI \"at the cost of developing their own intuition and expertise\", and expects his profession to adapt \"in ways that bolster the understanding of the field, rather than displacing it\". Read with the claims below, it is a reminder that the gates after correctness need people trained to hold them, and that training them is not automatic.",
+              "他比本頁更謹慎。他把數學稱為「快速部署 AI 帶來非預期後果的一則警世故事」，指出學生轉向 AI「代價是沒有培養出自己的直覺與專業」，並預期他的專業會調整，「以加強而不是取代這個領域的理解」。和下面的主張一起讀，它提醒我們：正確性之後的那幾道關卡，需要受過訓練的人來把守，而這樣的人不會自動出現。",
+            ]}
+          />
+          <P
+            t={[
+              "**Checking the headlines.** Some coverage goes further than the written text. It does not ask Congress to \"slow\" AI (it criticises \"rapid and careless deployment of this technology by Silicon Valley\" and asks for testing and regulation), and it names no specific result: not the Riemann hypothesis, not Lean, not Navier–Stokes. Budget figures for the NSF in some reports come from elsewhere in the hearing. This site has checked the written testimony only, not the spoken remarks or the questions.",
+              "**核對新聞標題。** 有些報導說得比書面證詞更多。證詞沒有要求國會「放慢」AI（它批評的是「矽谷對這項技術快速而草率的部署」，並要求測試與規範），也沒有點名任何具體結果：沒有黎曼猜想、沒有 Lean、沒有 Navier–Stokes。部分報導中關於 NSF 預算的數字，來自聽證會的其他部分。本站只核對了書面證詞，沒有核對現場發言與問答。",
+            ]}
+          />
+          <Sources
+            items={[
+              {
+                label: "T. Tao, written testimony to the House Subcommittee on Research and Technology (1 Dec 2026, PDF)",
+                url: "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
+              },
+              {
+                label: "House Committee on Science, Space, and Technology: Innovation at Work, hearing page (1 Dec 2026)",
+                url: "https://science.house.gov/2026/12/research-and-technology-subcommittee-hearing-innovation-at-work",
+              },
+            ]}
+          />
+        </Callout>
         <Callout kind="tip" title={["This site's position (not a consensus)", "本站的立場（不是共識）"]}>
           <List
             items={[
@@ -791,7 +847,7 @@ export default function AiNativeConcept({ section }: { section: string | null })
             { label: "openai/NavierStokesAndEuler: the Navier–Stokes and Euler challenges in Lean (Formalizer's flagship problem)", url: "https://github.com/openai/NavierStokesAndEuler" },
           ]}
         />
-        <p className="text-xs text-gray-500">{pick(["Facts about November 2026 are as of 27 November 2026, with sources on the RH page.", "關於 2026 年 11 月的事實截至 2026 年 11 月 27 日，出處見 RH 頁。"])}</p>
+        <p className="text-xs text-gray-500">{pick(["Facts about November 2026 are as of 27 November 2026, with sources on the RH page; Tao's testimony of 1 December 2026 is quoted from the written text as posted by the committee (checked 3 December 2026).", "關於 2026 年 11 月的事實截至 2026 年 11 月 27 日，出處見 RH 頁；陶哲軒 2026 年 12 月 1 日的證詞引自委員會公布的書面文字（2026 年 12 月 3 日核對），中文為本站翻譯。"])}</p>
       </Section>
     </Page>
   );
