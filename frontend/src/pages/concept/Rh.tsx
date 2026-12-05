@@ -4,12 +4,12 @@
  * the pipeline (question → curated statement → AI search → machine gates → digestion → understanding), the mirror case
  * of the same day (Masullo's all-human GRH proposal), and where the site stands next to the mainstream view (a timeline).
  * Fast-moving facts are dated (22 November 2026; the shorter rewrite and the state of Masullo's formalization: 27
- * November 2026, when those sources were fetched). Pictures: RhFigures.tsx.
+ * November 2026; Clay Mathematics Institute response and working-guide notes: 30 November 2026; Tao's testimony: 1 December 2026). Pictures: RhFigures.tsx.
  */
 import { RelatedProblems, RichText, useLang } from "@learnkit/web";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { CardTabs } from "./CardTabs";
-import { MAYNARD, SERFATY, Watch, type Clip } from "./Watch";
+import { BRIDSON, MAYNARD, SERFATY, Watch, type Clip } from "./Watch";
 import {
   Callout,
   Figure,
@@ -39,8 +39,8 @@ import {
 
 const PAGE = "rh";
 const AS_OF: [string, string] = [
-  "Facts about the claims on this page are as of 22 November 2026, except where dated later: the 76,000-line refactor of the Lean proof and the state of Masullo's formalization are as of 27 November.",
-  "本頁關於這些宣稱的事實，除另標日期者外截至 2026 年 11 月 22 日；7.6 萬行的 Lean 重構版與 Masullo 形式化的現況截至 11 月 27 日。",
+  "Facts about the claims on this page are as of 22 November 2026, except where dated later: the 76,000-line refactor of the Lean proof and the state of Masullo's formalization are as of 27 November; the Clay Mathematics Institute's response and the working-guide notes are as of 30 November; Terence Tao's congressional testimony is as of 1 December.",
+  "本頁關於這些宣稱的事實，除另標日期者外截至 2026 年 11 月 22 日；7.6 萬行的 Lean 重構版與 Masullo 形式化的現況截至 11 月 27 日；克雷數學研究所的回應與工作指南說明截至 11 月 30 日；陶哲軒的國會證詞截至 12 月 1 日。",
 ];
 
 const RhMaps = lazy(() => import("./RhMaps"));
@@ -172,6 +172,7 @@ const FACES = {
       file: `${COMMONS}Ravi_Vakil.jpg`,
     },
   },
+  bridson: { name: "Martin Bridson" },
 } satisfies Record<string, Face>;
 
 const EVENTS: {
@@ -382,6 +383,42 @@ const EVENTS: {
     chip: [
       "human checking is slow; machine help is arriving",
       "人工檢查很慢；機器的幫助正在到來",
+    ],
+  },
+  {
+    year: "30 Nov 2026",
+    kind: "understand",
+    faces: [FACES.bridson],
+    who: [
+      "**Martin Bridson** (Clay Mathematics Institute, Oxford)",
+      "**Martin Bridson**（克雷數學研究所所長，牛津大學）",
+    ],
+    said: [
+      'On Numberphile: the Clay Institute has labeled RH (and Navier–Stokes) "active", not settled — "it\'s important that something\'s declared to be solved once and only once". In the age of formalization, "the notion of correctness has been somewhat separated from understanding"; "a Lean certificate is not enough" under rules that require established publication, a two-year wait, and expert acceptance ("secure human knowledge"). Credit, too, will shift from the lone hero to a more diffuse collective effort, including those who make a machine-produced proof understood. Personally, he feels "a gap has opened up … that will never close" between what machines know to be true and what humans understand (section 2, "Version by version").',
+      "在 Numberphile：克雷數學研究所已將 RH（與 Navier–Stokes）標為「進行中」（active），而非已解決——「一件事只能、也只該被宣布解決一次，這很重要」。在形式化的時代，「正確性的概念某種程度上已與理解分離」；在要求正式發表、等待兩年並獲專家普遍接受（「穩固的人類知識」）的規則下，「Lean 認證還不夠」。功勞也會從單一英雄轉向更分散的集體努力，包括讓機器產出的證明被數學界看懂的人。就個人感受而言，在機器已知為真與人類真正理解之間，他覺得「一道落差已經打開……而且永遠不會再合上」（第 2 節「一版一版來看」）。（中文為本站翻譯。）",
+    ],
+    chip: ["understanding is the bottleneck", "瓶頸在理解"],
+    clips: [
+      {
+        label: ["labeled 'active', not settled", "標為「進行中」，尚未定案"],
+        id: BRIDSON,
+        at: 83,
+      },
+      {
+        label: ["a Lean certificate is not enough", "Lean 認證還不夠"],
+        id: BRIDSON,
+        at: 209,
+      },
+      {
+        label: ["credit becomes more diffuse", "功勞變得更分散"],
+        id: BRIDSON,
+        at: 369,
+      },
+      {
+        label: ["a gap that will never close", "永遠不會再合上的落差"],
+        id: BRIDSON,
+        at: 961,
+      },
     ],
   },
 ];
@@ -601,8 +638,8 @@ function OriginalStatus() {
             "Andrew Sutherland（MIT）在沙盒中獨立建置（全部 175,187 個模組，零錯誤），並公布每個檢查器花的時間與記憶體；Lean 自己的單執行緒核心在 11 月 22 日仍在跑，後來都跑完並接受了完整證明：預設核心花了 48 小時（11 月 22 日），paranoid 核心花了 72 小時（11 月 23 日）；他在 11 月 27 日更新的頁面說，所有檢查都已完成（第 5 節列出這些數字）。",
           ],
           [
-            'The Lean check is settled; the mathematics is not yet digested. Nobody can yet explain the proof\'s ideas, and acceptance by the wider mathematical community (journals, the Clay Institute, which still lists RH as open) is a separate step. The joint statement ends: "We look forward to all the activity in the mathematical community that will help explain the new ideas in this proof."',
-            "Lean 的檢查已經定案；數學還沒被消化。還沒有人能解說這份證明的想法，而更廣泛數學界的接受（期刊，以及仍把 RH 列為未解決的克雷研究所）是另一個步驟。聯合聲明的結語是：「我們期待數學界接下來的種種活動，幫忙解說這份證明裡的新想法。」",
+            'The Lean check is settled; the mathematics is not yet digested. Nobody can yet explain the proof\'s ideas, and acceptance by the wider mathematical community (journals, the Clay Institute, which still listed RH as open on 22 November and labeled it "active" on 30 November) is a separate step. The joint statement ends: "We look forward to all the activity in the mathematical community that will help explain the new ideas in this proof."',
+            "Lean 的檢查已經定案；數學還沒被消化。還沒有人能解說這份證明的想法，而更廣泛數學界的接受（期刊，以及在 11 月 22 日仍將 RH 列為未解決、11 月 30 日改標為「進行中」的克雷研究所）是另一個步驟。聯合聲明的結語是：「我們期待數學界接下來的種種活動，幫忙解說這份證明裡的新想法。」",
           ],
         ]}
       />
@@ -759,6 +796,10 @@ function ForPeopleOutlook() {
             '**James Maynard** (Oxford, Fields Medal 2022), on Numberphile, 27 November: the first announcement, with only Lean and a mention of 250,000 pages, made him fear "some completely monstrous machine slop"; he is now "totally convinced that within the not too distant future humans will have a completely well understood proof of the Riemann hypothesis".',
             "**James Maynard**（牛津大學，2022 年菲爾茲獎），11 月 27 日在 Numberphile：最初的公告只有 Lean，加上 25 萬頁的說法，讓他擔心那是「某種完全怪物般的機器垃圾」；現在他「完全相信，在不太遠的將來，人類會有一份被徹底理解的黎曼猜想證明」。",
           ],
+          [
+            '**Martin Bridson** (Clay Mathematics Institute, Oxford), on Numberphile, 30 November: even as machines verify RH in Lean, "what the machines know to be true will always be ahead of what we collectively as humans know", leaving proving theorems with AI feeling a bit like getting stuck on a crossword puzzle and having to look up a clue.',
+            "**Martin Bridson**（克雷數學研究所所長，牛津大學），11 月 30 日在 Numberphile：就算機器在 Lean 裡驗證了 RH，「機器已知為真的東西，永遠會走在人類集體所知之前」，讓借助 AI 證出新定理的感覺，有點像玩填字遊戲卡住時只好去查一個提示的答案。",
+          ],
         ]}
       />
       <Watch
@@ -784,6 +825,14 @@ function ForPeopleOutlook() {
             id: MAYNARD,
             at: 138,
           },
+          {
+            label: [
+              "Bridson: the crossword analogy",
+              "Bridson：填字遊戲的比喻",
+            ],
+            id: BRIDSON,
+            at: 1057,
+          },
         ]}
       />
       <p className="text-xs text-gray-500">
@@ -791,6 +840,80 @@ function ForPeopleOutlook() {
           text={pick([
             "Quotes are from the recordings; the Chinese is this site's translation. As of 30 November 2026 no complete proof written for people has been published.",
             "引文出自錄音；中文為本站翻譯。截至 2026 年 11 月 30 日，還沒有完整的、寫給人看的證明發表。",
+          ])}
+        />
+      </p>
+    </>
+  );
+}
+
+/**
+ * Section 2, the 30 Nov 2026 milestone: Clay Mathematics Institute President Martin Bridson on Numberphile
+ * ("What next for the Millennium Prizes?", pPIfPh8VCcI, also summarized in AI 101's i4wfB9C9kNM).
+ */
+function ClayInstitute() {
+  const { pick } = useLang();
+  return (
+    <>
+      <List
+        items={[
+          [
+            '**The prize gate (pre-AI rules, still binding).** CMI\'s rules require certainty both that the problem is solved and that it is properly explained, understood, and widely accepted by experts ("secure human knowledge"): established publication, followed by a **two-year wait**, advised by a small committee of respected domain experts convened via the Scientific Advisory Board (following the Poincaré precedent). "Now we\'re living in a different age where the notion of correctness has been somewhat separated from understanding … A Lean certificate is not enough … it doesn\'t have much to say about acceptance and understanding."',
+            "**大獎的關卡（AI 時代前的規則，依然適用）。** 克雷研究所的規則要求同時確定題目已被解決，且被妥善解說、理解並獲專家普遍接受（「穩固的人類知識」）：必須正式發表、**等待兩年**，並依 Poincaré 猜想的先例，透過科學顧問委員會召集少數德高望重的領域專家組成小組審查。「我們現在活在一個不同的時代，正確性的概念某種程度上已與理解分離……Lean 認證還不夠……它對接受度與理解並沒有太多可說的。」",
+          ],
+          [
+            '**How credit shifts — from lone hero to collective effort and explainers.** Bridson expects the lone "hero" solver to diminish and credit to become "a more diffuse quantity" across hybrid human–AI teams—explicitly including **who was instrumental in making sure a machine-produced proof is understood by the mathematical community**. Like big science (for instance particle physics, where thousands contribute yet key individuals still earn recognition), credit still matters for careers and prizes, even as it is spread differently.',
+            "**功勞如何轉移——從單一英雄轉向集體努力與解說者。** Bridson 預期單打獨鬥的「英雄式」解題者會淡出，功勞會在人機混合團隊間變成「更分散的量」——這明確包含**在讓機器產出的證明被數學界看懂這件事上居功厥偉的人**。就像大科學（例如粒子物理，成千上萬人貢獻，但關鍵人物依然獲得肯定），功勞對職涯與獎項仍然重要，只是分配方式不同了。",
+          ],
+          [
+            "**The one-million-dollar prize and fair attribution.** CMI will not renege on its million-dollar prize promise if a problem is solved (noting the Perelman precedent of honoring the promise thoughtfully even when he declined the money). Where prior human work may have fed into AI-assisted proofs—an issue already raised around Navier–Stokes—CMI commits to looking carefully into how much a claimed solution drew explicitly or implicitly on others' work so contributors are recognized fairly.",
+            "**一百萬美元獎金與公平歸屬。** 只要問題確實被解決，克雷研究所不會收回一百萬美元獎金的承諾（並舉 Perelman 拒領獎金後研究所仍妥善處理獎金以履行承諾為先例）。至於先前人類學者的研究可能被納入 AI 協助的證明（Navier–Stokes 已出現這類爭議），研究所承諾會仔細釐清最終宣稱的解法在多大程度上明示或隱含借用了他人成果，公平肯定每個人的貢獻。",
+          ],
+        ]}
+      />
+      <Watch
+        clips={[
+          {
+            label: ["'active', not settled", "「進行中」，尚未定案"],
+            id: BRIDSON,
+            at: 83,
+          },
+          {
+            label: [
+              "correctness separated from understanding",
+              "正確性與理解分離",
+            ],
+            id: BRIDSON,
+            at: 187,
+          },
+          {
+            label: [
+              "credit shifts to teams and explainers",
+              "功勞轉向團隊與解說者",
+            ],
+            id: BRIDSON,
+            at: 369,
+          },
+          {
+            label: [
+              "the prize promise and Perelman precedent",
+              "獎金承諾與 Perelman 先例",
+            ],
+            id: BRIDSON,
+            at: 485,
+          },
+          {
+            label: ["fairness on prior work", "公平肯定前人貢獻"],
+            id: BRIDSON,
+            at: 1232,
+          },
+        ]}
+      />
+      <p className="text-xs text-gray-500">
+        <RichText
+          text={pick([
+            "Quotes are from the Numberphile recording (30 November 2026); the Chinese is this site's translation.",
+            "引文出自 Numberphile 訪談錄音（2026 年 11 月 30 日）；中文為本站翻譯。",
           ])}
         />
       </p>
@@ -887,6 +1010,20 @@ const MILESTONES: Milestone[] = [
       "Michael Rubinstein 貼出縮短版證明的 45 頁大綱（1.5 版），一份分成十五步的研讀指南，與 Claude、Codex 和 Gemini 一起寫成，盡量使用古典解析數論的語言。它把 RH 化約成一個對虛二次域中惰性質數求和的單側上界，再從 Lean 證明裡的三條定理 A、B、C 推出這個上界；這三條定理的證明它只勾勒了大概，仍然依賴形式化證明。仍在進行中。",
     ],
     status: "done",
+  },
+  {
+    id: "clay-active",
+    date: ["30 Nov 2026", "2026/11/30"],
+    title: [
+      'Clay Institute: "active", not settled',
+      "克雷研究所：「進行中」，尚未定案",
+    ],
+    summary: [
+      'Martin Bridson, President of the Clay Mathematics Institute, says CMI has labeled RH (and Navier–Stokes) "active", not settled. A Lean certificate speaks to correctness, not understanding; the Millennium Prize rules still require established publication, a two-year wait, and wide expert acceptance, and credit itself is shifting toward teams and explainers.',
+      "克雷數學研究所所長 Martin Bridson 表示，研究所已將 RH（與 Navier–Stokes）標為「進行中」而非已解決。Lean 認證關乎正確性而非理解；千禧年大獎規則仍要求正式發表、等待兩年並獲專家普遍接受，而功勞分配本身也正轉向團隊與把證明講清楚的人。",
+    ],
+    status: "done",
+    body: <ClayInstitute />,
   },
   {
     id: "for-people",
@@ -1248,8 +1385,8 @@ export default function RhConcept({ section }: { section: string | null }) {
       title={["AI + human: the Riemann case", "AI + 人：黎曼猜想的案例"]}
       intro={[
         "On 20 November 2026 a claimed proof of the Riemann hypothesis arrived as 17 million lines of Lean, written with an AI. On the same day an all-human proposal for the generalized version was announced, and readers using AI reported problems in it within hours. Together they show how a proof made by people and machines is built, what each side is good for, and what no checker can settle. This page draws the architecture, from a beginner's picture to the research questions. As of 22 November 2026 the Lean proof is " +
-          "certified by the Lean and Mathlib communities (21 November 2026), but its mathematics is still being digested; the all-human proposal is not accepted. Since then (as of 27 November) the Lean proof has been refactored into 76,000 lines, and the all-human proposal's main step has been shown in Lean to be as strong as what it sets out to prove. This page explains the process, not a verdict on the mathematics.",
-        "2026 年 11 月 20 日，一個宣稱的黎曼猜想證明以 1700 萬行 Lean 的形式出現，是與 AI 合作寫成的。同一天，另一份完全由人寫的推廣版證明提案公布，而借助 AI 的讀者在幾小時內就回報了其中的問題。兩件事放在一起，正好說明人與機器合作的證明怎麼搭起來、各自擅長什麼，以及有什麼是任何檢查器都無法判定的。本頁把整個架構畫出來，從初學者看得懂的圖一路到研究層級的問題。截至 2026 年 11 月 22 日，那份 Lean 證明已由 Lean 與 Mathlib 社群認證（2026 年 11 月 21 日），但其中的數學仍在消化中；完全由人寫的提案則尚未被接受。在那之後（截至 11 月 27 日），Lean 證明被重構成 7.6 萬行，而那份完全由人寫的提案，其主要步驟已在 Lean 中被證明和它要證的結論一樣強。本頁說明的是過程，不是對這些數學的判決。",
+          "certified by the Lean and Mathlib communities (21 November 2026), but its mathematics is still being digested; the all-human proposal is not accepted. Since then (as of 27 November) the Lean proof has been refactored into 76,000 lines, and the all-human proposal's main step has been shown in Lean to be as strong as what it sets out to prove. On 30 November the Clay Mathematics Institute's president said it has labeled RH \"active\" rather than settled: a Lean certificate speaks to correctness, but the Millennium Prize still requires established publication, a two-year wait, and expert human understanding. This page explains the process, not a verdict on the mathematics.",
+        "2026 年 11 月 20 日，一個宣稱的黎曼猜想證明以 1700 萬行 Lean 的形式出現，是與 AI 合作寫成的。同一天，另一份完全由人寫的推廣版證明提案公布，而借助 AI 的讀者在幾小時內就回報了其中的問題。兩件事放在一起，正好說明人與機器合作的證明怎麼搭起來、各自擅長什麼，以及有什麼是任何檢查器都無法判定的。本頁把整個架構畫出來，從初學者看得懂的圖一路到研究層級的問題。截至 2026 年 11 月 22 日，那份 Lean 證明已由 Lean 與 Mathlib 社群認證（2026 年 11 月 21 日），但其中的數學仍在消化中；完全由人寫的提案則尚未被接受。在那之後（截至 11 月 27 日），Lean 證明被重構成 7.6 萬行，而那份完全由人寫的提案，其主要步驟已在 Lean 中被證明和它要證的結論一樣強。11 月 30 日，克雷數學研究所所長表示已將 RH 標為「進行中」而非「已解決」：Lean 認證關乎正確性，但千禧年大獎仍要求正式發表、等待兩年，並獲得專家的理解與接受。本頁說明的是過程，不是對這些數學的判決。",
       ]}
     >
       {/* ------------------------------------------------------------------------------------------------ 1 */}
@@ -1592,6 +1729,16 @@ export default function RhConcept({ section }: { section: string | null }) {
                           "France Culture, Les mathématiciens de demain seront-ils des pilotes d'IA ?, with Sylvia Serfaty and François Charles (YouTube, 24 Nov 2026)",
                         url: "https://www.youtube.com/watch?v=OwTbr2XdV28",
                       },
+                      {
+                        label:
+                          'Numberphile, "What next for the Millennium Prizes?", with Martin Bridson (YouTube, 30 Nov 2026)',
+                        url: "https://www.youtube.com/watch?v=pPIfPh8VCcI",
+                      },
+                      {
+                        label:
+                          "AI 101, Clay Mathematics Institute president Martin Bridson on Navier–Stokes, RH and the two-year rule (in Mandarin, with Numberphile excerpts, YouTube)",
+                        url: "https://www.youtube.com/watch?v=i4wfB9C9kNM",
+                      },
                     ]}
                   />
                 </>
@@ -1757,6 +1904,12 @@ export default function RhConcept({ section }: { section: string | null }) {
               "接受這份 Lean 證明的數學家也這麼說。James Maynard：「現在關鍵的瓶頸在人的理解」。一個沒有洞見的證明，就像「一則外星人傳來的訊息」，附上「一個保證它一定正確的零知識證明」：「完全無法令人滿足」，而且「對我來說什麼都沒有改變」。（中文為本站翻譯。）",
             ]}
           />
+          <P
+            t={[
+              'The prize-awarding institution draws the same line. Martin Bridson (Clay Mathematics Institute): "the notion of correctness has been somewhat separated from understanding … a Lean certificate is not enough" — the Millennium Prize rules still require established publication, a two-year wait, and expert understanding.',
+              "頒發千禧年大獎的機構也畫出同樣的界線。Martin Bridson（克雷數學研究所所長）：「正確性的概念某種程度上已與理解分離……Lean 認證還不夠」——大獎的規則依然要求正式發表、等待兩年，並獲得專家的理解。（中文為本站翻譯。）",
+            ]}
+          />
           <Watch
             clips={[
               {
@@ -1766,6 +1919,14 @@ export default function RhConcept({ section }: { section: string | null }) {
                 ],
                 id: MAYNARD,
                 at: 837,
+              },
+              {
+                label: [
+                  "Martin Bridson on Numberphile",
+                  "Martin Bridson 在 Numberphile",
+                ],
+                id: BRIDSON,
+                at: 209,
               },
             ]}
           />
@@ -1815,6 +1976,16 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 'Numberphile, "No-one was close to solving The Riemann Hypothesis", with James Maynard (YouTube, 27 Nov 2026)',
               url: "https://www.youtube.com/watch?v=FMJrEzK1wz4",
+            },
+            {
+              label:
+                'Numberphile, "What next for the Millennium Prizes?", with Martin Bridson (YouTube, 30 Nov 2026)',
+              url: "https://www.youtube.com/watch?v=pPIfPh8VCcI",
+            },
+            {
+              label:
+                "AI 101, Clay Mathematics Institute president Martin Bridson on Navier–Stokes, RH and the two-year rule (in Mandarin, with Numberphile excerpts, YouTube)",
+              url: "https://www.youtube.com/watch?v=i4wfB9C9kNM",
             },
           ]}
         />

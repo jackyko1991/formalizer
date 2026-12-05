@@ -37,3 +37,4 @@ export function Watch({ clips }: { clips: Clip[] }) {
 export const MAYNARD = "FMJrEzK1wz4"; // Numberphile, 27 Nov 2026 (English)
 export const SERFATY = "OwTbr2XdV28"; // France Culture, 24 Nov 2026 (French)
 export const SV101 = "q8RMcxsaMeY"; // Silicon Valley 101, E262, recorded 24 Nov 2026 (Mandarin)
+export const BRIDSON = "pPIfPh8VCcI"; // Numberphile, 30 Nov 2026 (English)
