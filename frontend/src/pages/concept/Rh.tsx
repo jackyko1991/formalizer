@@ -9,7 +9,7 @@
 import { RelatedProblems, RichText, useLang } from "@learnkit/web";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { CardTabs } from "./CardTabs";
-import { BRIDSON, MAYNARD, SERFATY, Watch, type Clip } from "./Watch";
+import { BRIDSON, KEATING, MAYNARD, SERFATY, Watch, type Clip } from "./Watch";
 import {
   Callout,
   Figure,
@@ -173,6 +173,7 @@ const FACES = {
     },
   },
   bridson: { name: "Martin Bridson" },
+  keating: { name: "Jon Keating" },
 } satisfies Record<string, Face>;
 
 const EVENTS: {
@@ -279,6 +280,42 @@ const EVENTS: {
       "這份草稿的群眾協作 Lean 形式化，把 §1.4.3 中套用 Montel 定理所需的一個均勻界記為「照原文寫的是錯的」，並給出反例（這個反對意見最早由 Jenny Lorraine Nielsen 提出）。這是原文證明的缺口，不是推翻 GRH；這個策略能否修補仍是未知。",
     ],
     chip: ["formalization found an error", "形式化找到錯誤"],
+  },
+  {
+    year: "23 Nov 2026",
+    kind: "understand",
+    faces: [FACES.keating],
+    who: ["**Jon Keating** (Oxford)", "**Jon Keating**（牛津大學）"],
+    said: [
+      'On Numberphile: says "mathematics is becoming more of a team sport" and calls Alpöge and Claude\'s Chebyshev-style construction with lattices and theta sums "completely in awe and in wonderment". His first reaction is "pure excitement" (he wants to understand and reuse the ideas), yet he also compares AI to the Hubble Space Telescope: machines may see mathematical territory our brains cannot, and "perhaps we just got to trust those machines" (section 2, "How digested is it?").',
+      "在 Numberphile：認為「數學正變得越來越像一項團隊運動」，並對 Alpöge 與 Claude 用格與 theta 和升級 Chebyshev 策略的構造感到「完全的敬畏與驚嘆」。他的第一反應是「純粹的興奮」，希望能理解並重用其中的想法；但同時也把 AI 比喻成哈伯太空望遠鏡：機器也許能看見人類大腦看不見的數學世界，「也許我們只能信任這些機器」（第 2 節「消化到什麼程度？」）。（中文為本站翻譯。）",
+    ],
+    chip: ["understanding is the bottleneck", "瓶頸在理解"],
+    clips: [
+      {
+        label: ["team sport, credit", "團隊運動與功勞"],
+        id: KEATING,
+        at: 166,
+      },
+      {
+        label: ["in awe and in wonderment", "敬畏與驚嘆"],
+        id: KEATING,
+        at: 986,
+      },
+      {
+        label: ["the Hubble Space Telescope analogy", "哈伯太空望遠鏡的比喻"],
+        id: KEATING,
+        at: 1082,
+      },
+      {
+        label: [
+          "pure excitement: want to understand",
+          "純粹的興奮：想看懂",
+        ],
+        id: KEATING,
+        at: 1548,
+      },
+    ],
   },
   {
     year: "24 Nov 2026",
@@ -394,8 +431,8 @@ const EVENTS: {
       "**Martin Bridson**（克雷數學研究所所長，牛津大學）",
     ],
     said: [
-      'On Numberphile: the Clay Institute has labeled RH (and Navier–Stokes) "active", not settled — "it\'s important that something\'s declared to be solved once and only once". In the age of formalization, "the notion of correctness has been somewhat separated from understanding"; "a Lean certificate is not enough" under rules that require established publication, a two-year wait, and expert acceptance ("secure human knowledge"). Credit, too, will shift from the lone hero to a more diffuse collective effort, including those who make a machine-produced proof understood. Personally, he feels "a gap has opened up … that will never close" between what machines know to be true and what humans understand (section 2, "Version by version").',
-      "在 Numberphile：克雷數學研究所已將 RH（與 Navier–Stokes）標為「進行中」（active），而非已解決——「一件事只能、也只該被宣布解決一次，這很重要」。在形式化的時代，「正確性的概念某種程度上已與理解分離」；在要求正式發表、等待兩年並獲專家普遍接受（「穩固的人類知識」）的規則下，「Lean 認證還不夠」。功勞也會從單一英雄轉向更分散的集體努力，包括讓機器產出的證明被數學界看懂的人。就個人感受而言，在機器已知為真與人類真正理解之間，他覺得「一道落差已經打開……而且永遠不會再合上」（第 2 節「一版一版來看」）。（中文為本站翻譯。）",
+      'On Numberphile: the Clay Institute has labeled RH (and Navier–Stokes) "active", not settled: "it\'s important that something\'s declared to be solved once and only once". In the age of formalization, "the notion of correctness has been somewhat separated from understanding"; "a Lean certificate is not enough" under rules that require established publication, a two-year wait, and expert acceptance ("secure human knowledge"). Credit, too, will shift from the lone hero to a more diffuse collective effort, including those who make a machine-produced proof understood. Personally, he feels "a gap has opened up … that will never close" between what machines know to be true and what humans understand (section 2, "Version by version").',
+      "在 Numberphile：克雷數學研究所已將 RH（與 Navier–Stokes）標為「進行中」（active），而非已解決：「一件事只能、也只該被宣布解決一次，這很重要」。在形式化的時代，「正確性的概念某種程度上已與理解分離」；在要求正式發表、等待兩年並獲專家普遍接受（「穩固的人類知識」）的規則下，「Lean 認證還不夠」。功勞也會從單一英雄轉向更分散的集體努力，包括讓機器產出的證明被數學界看懂的人。就個人感受而言，在機器已知為真與人類真正理解之間，他覺得「一道落差已經打開……而且永遠不會再合上」（第 2 節「一版一版來看」）。（中文為本站翻譯。）",
     ],
     chip: ["understanding is the bottleneck", "瓶頸在理解"],
     clips: [
@@ -862,11 +899,11 @@ function ClayInstitute() {
             "**大獎的關卡（AI 時代前的規則，依然適用）。** 克雷研究所的規則要求同時確定題目已被解決，且被妥善解說、理解並獲專家普遍接受（「穩固的人類知識」）：必須正式發表、**等待兩年**，並依 Poincaré 猜想的先例，透過科學顧問委員會召集少數德高望重的領域專家組成小組審查。「我們現在活在一個不同的時代，正確性的概念某種程度上已與理解分離……Lean 認證還不夠……它對接受度與理解並沒有太多可說的。」",
           ],
           [
-            '**How credit shifts — from lone hero to collective effort and explainers.** Bridson expects the lone "hero" solver to diminish and credit to become "a more diffuse quantity" across hybrid human–AI teams—explicitly including **who was instrumental in making sure a machine-produced proof is understood by the mathematical community**. Like big science (for instance particle physics, where thousands contribute yet key individuals still earn recognition), credit still matters for careers and prizes, even as it is spread differently.',
-            "**功勞如何轉移——從單一英雄轉向集體努力與解說者。** Bridson 預期單打獨鬥的「英雄式」解題者會淡出，功勞會在人機混合團隊間變成「更分散的量」——這明確包含**在讓機器產出的證明被數學界看懂這件事上居功厥偉的人**。就像大科學（例如粒子物理，成千上萬人貢獻，但關鍵人物依然獲得肯定），功勞對職涯與獎項仍然重要，只是分配方式不同了。",
+            '**How credit shifts: from lone hero to collective effort and explainers.** Bridson expects the lone "hero" solver to diminish and credit to become "a more diffuse quantity" across hybrid human–AI teams, explicitly including **who was instrumental in making sure a machine-produced proof is understood by the mathematical community**. Like big science (for instance particle physics, where thousands contribute yet key individuals still earn recognition), credit still matters for careers and prizes, even as it is spread differently.',
+            "**功勞如何轉移：從單一英雄轉向集體努力與解說者。** Bridson 預期單打獨鬥的「英雄式」解題者會淡出，功勞會在人機混合團隊間變成「更分散的量」，這明確包含**在讓機器產出的證明被數學界看懂這件事上居功厥偉的人**。就像大科學（例如粒子物理，成千上萬人貢獻，但關鍵人物依然獲得肯定），功勞對職涯與獎項仍然重要，只是分配方式不同了。",
           ],
           [
-            "**The one-million-dollar prize and fair attribution.** CMI will not renege on its million-dollar prize promise if a problem is solved (noting the Perelman precedent of honoring the promise thoughtfully even when he declined the money). Where prior human work may have fed into AI-assisted proofs—an issue already raised around Navier–Stokes—CMI commits to looking carefully into how much a claimed solution drew explicitly or implicitly on others' work so contributors are recognized fairly.",
+            "**The one-million-dollar prize and fair attribution.** CMI will not renege on its million-dollar prize promise if a problem is solved (noting the Perelman precedent of honoring the promise thoughtfully even when he declined the money). Where prior human work may have fed into AI-assisted proofs (an issue already raised around Navier–Stokes), CMI commits to looking carefully into how much a claimed solution drew explicitly or implicitly on others' work so contributors are recognized fairly.",
             "**一百萬美元獎金與公平歸屬。** 只要問題確實被解決，克雷研究所不會收回一百萬美元獎金的承諾（並舉 Perelman 拒領獎金後研究所仍妥善處理獎金以履行承諾為先例）。至於先前人類學者的研究可能被納入 AI 協助的證明（Navier–Stokes 已出現這類爭議），研究所承諾會仔細釐清最終宣稱的解法在多大程度上明示或隱含借用了他人成果，公平肯定每個人的貢獻。",
           ],
         ]}
@@ -1642,6 +1679,42 @@ export default function RhConcept({ section }: { section: string | null }) {
                   <Sub t={["Since then", "此後"]} />
                   <P
                     t={[
+                      '**23 November: a first look at the strategy.** Speaking on Numberphile after talking with Michael Rubinstein, Jon Keating (Oxford) gave an accessible picture of how the Alpöge–Claude proof appears to work. Rather than attacking the zeros directly, it works on the prime-counting side (bounding smoothed sums of the von Mangoldt function $\\Lambda(n)$), using a strategy that goes back to Chebyshev (1850). Chebyshev used the binomial coefficient $\\binom{2n}{n} \\le 4^n$, an integer whose size and prime factors are both tractable, to get within a constant factor of the prime number theorem; Alpöge and Claude replace it with a far more elaborate, optimized construction built from **lattices and theta sums**, tight enough to establish the $x^{1/2+\\varepsilon}$ bound for RH and GRH for Dirichlet *L*-functions (while broader *L*-function conjectures such as the Birch and Swinnerton-Dyer conjecture remain open). Keating calls the construction "completely in awe and in wonderment", and says his first reaction was "pure excitement": "I want to understand the ideas … and whether I can then use those ideas in other things."',
+                      "**11 月 23 日：初窺證明策略。** 在與 Michael Rubinstein 交流後，Jon Keating（牛津大學）在 Numberphile 上勾勒出 Alpöge 與 Claude 的證明大致如何運作。它不是直接從零點下手，而是從計算質數那一側切入（為平滑化後的 von Mangoldt 函數 $\\Lambda(n)$ 求和找上界），採用一條可追溯至 Chebyshev（1850）的策略。Chebyshev 利用二項式係數 $\\binom{2n}{n} \\le 4^n$ 這個大小可控制、質因數分解又清楚的整數，逼近到離質數定理只差一個常數倍；Alpöge 與 Claude 則把它換成一套複雜得多、由**格（lattices）與 theta 和（theta sums）**最佳化出來的構造，精準到足以給出 RH 以及 Dirichlet *L* 函數 GRH 所需的 $x^{1/2+\\varepsilon}$ 界（而更廣泛的 *L* 函數猜想，例如 Birch–Swinnerton-Dyer 猜想，仍未解決）。Keating 看著這套構造表示「完全陷入敬畏與驚嘆」，並說自己的第一反應是「純粹的興奮」：「我想理解這些想法……看看能不能把它們用到其他我感興趣的問題上。」（中文為本站翻譯。）",
+                    ]}
+                  />
+                  <Watch
+                    clips={[
+                      {
+                        label: [
+                          "Chebyshev's prime-sum idea",
+                          "Chebyshev 的質數求和思路",
+                        ],
+                        id: KEATING,
+                        at: 394,
+                      },
+                      {
+                        label: ["lattices and theta sums", "格與 theta 和"],
+                        id: KEATING,
+                        at: 865,
+                      },
+                      {
+                        label: ["in awe and in wonderment", "敬畏與驚嘆"],
+                        id: KEATING,
+                        at: 986,
+                      },
+                      {
+                        label: [
+                          "pure excitement: want to understand",
+                          "純粹的興奮：想看懂",
+                        ],
+                        id: KEATING,
+                        at: 1548,
+                      },
+                    ]}
+                  />
+                  <P
+                    t={[
                       '**27 November: the first rungs.** The first rungs of digestion have been climbed. James Maynard (Oxford, Fields Medal 2022, a specialist in primes) said on Numberphile on 27 November 2026 that he is "confident that it\'s been done". The proof combines "very deep algebraic and arithmetic ideas" with "very serious analytic ingredients", as he had always expected a proof would. Inside it he found a "remarkably simple", more concrete new proof of Deligne\'s theorem (the Riemann hypothesis part of the Weil conjectures, RH\'s analogue over finite fields), something "various mathematicians had tried quite hard to produce". To him it "seems to be much more on the extraordinary end": "no one was really close to this". He expects to understand the whole proof "maybe in a year\'s time, maybe it\'ll take me two years".',
                       "**11 月 27 日：頭幾階。** 消化的頭幾階已經有人爬上去了。James Maynard（牛津大學，2022 年菲爾茲獎，專研質數）2026 年 11 月 27 日在 Numberphile 上說，他「有信心這已經完成了」。這個證明結合了「非常深的代數與算術想法」和「非常紮實的分析成分」，正如他一直預期的那樣。他在裡面發現一個「出奇簡單」、更具體的 Deligne 定理新證明（Weil 猜想中的黎曼猜想部分，也就是 RH 在有限域上的類比），這是「好幾位數學家都很努力想做出來」的東西。他覺得這「更接近非凡的那一端」：「沒有人真的接近這個」。他預期自己能理解整個證明，「也許一年，也許要兩年」。（中文為本站翻譯。）",
                     ]}
@@ -1685,6 +1758,11 @@ export default function RhConcept({ section }: { section: string | null }) {
                         label:
                           "T. Tao, Unforced Euler singularity, unforced Navier–Stokes singularity, and the generalized Riemann hypothesis (20 Nov 2026)",
                         url: "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+                      },
+                      {
+                        label:
+                          'Numberphile, "How did they crack the Riemann Hypothesis?", with Jon Keating (YouTube, 23 Nov 2026)',
+                        url: "https://www.youtube.com/watch?v=PjGlt3y-Nco",
                       },
                       {
                         label:
@@ -1812,6 +1890,46 @@ export default function RhConcept({ section }: { section: string | null }) {
                       "截至 2026 年 11 月 22 日，兩份宣稱的處境並不對稱：Alpöge 的已在 Lean 中通過認證，但還欠一份寫給人看的論證；Masullo 的是寫給人看的論證，但得先跨過正確性這一關（作者自承有小毛病，公布後數小時內就有讀者回報問題）。如果 Masullo 的缺口能補起來，歷史可能會像記下牛頓與萊布尼茲那樣，記下兩條通往同一座山頂的獨立路線；在那之前，只有一條通過了檢查。到 11 月 27 日，這個「如果」變窄了：形式化發現草稿的主要步驟和 GRH 本身一樣強（第三個分頁）。",
                     ]}
                   />
+                  <Callout
+                    kind="note"
+                    title={[
+                      "Two different strategies, and two kinds of gap",
+                      "兩種不同的策略，以及兩種不同的缺口",
+                    ]}
+                  >
+                    <P
+                      t={[
+                        "The two claims of 20 November also follow completely different mathematical routes (Jon Keating on Numberphile, 23 November): Alpöge and Claude upgrade Chebyshev's 19th-century prime-sum method with lattices and theta sums, whereas Masullo builds on a 20th-century geometric tradition: the polynomial/function-field analogue of $\\zeta$ (proved by Weil, Grothendieck, and Deligne, and explored for the integers by Alain Connes and Paul Cohen).",
+                        "11 月 20 日的兩份宣稱也走上截然不同的數學路線（Jon Keating，11 月 23 日於 Numberphile）：Alpöge 與 Claude 用格與 theta 和來升級 Chebyshev 十九世紀的質數求和方法；Masullo 則延續二十世紀的幾何傳統：$\\zeta$ 在多項式與函數域上的類比（由 Weil、Grothendieck 與 Deligne 證出，並由 Alain Connes 與 Paul Cohen 嘗試推進到整數）。",
+                      ]}
+                    />
+                    <P
+                      t={[
+                        "Speaking on 23 November before the p. 520 result, Keating also drew a standard mathematical line on gaps: a small slip in a long manuscript is normal if a professional mathematician can easily repair it, whereas a deep logical gap makes a proof incomplete. The crowdsourced Lean formalization (the third tab) drew that exact boundary: hundreds of local slips were repairable, while Theorem 12.5.1.1 on p. 520 proved equivalent to GRH itself.",
+                        "在 11 月 23 日、第 520 頁的結果出來之前，Keating 也畫出了數學界對缺口的慣常界線：長篇手稿裡出現只要專業數學家能輕易修補的小疏漏很正常，但深層的邏輯缺口會讓證明不完整。群眾協作的 Lean 形式化（第三個分頁）正好畫出了這條分界：數百處局部疏漏都能修補，而第 520 頁的定理 12.5.1.1 則被證明等價於 GRH 本身。",
+                      ]}
+                    />
+                    <Watch
+                      clips={[
+                        {
+                          label: [
+                            "small slips vs. structural gaps",
+                            "小疏漏與結構性缺口",
+                          ],
+                          id: KEATING,
+                          at: 229,
+                        },
+                        {
+                          label: [
+                            "Masullo's polynomial-analogue route",
+                            "Masullo 的多項式類比路線",
+                          ],
+                          id: KEATING,
+                          at: 1129,
+                        },
+                      ]}
+                    />
+                  </Callout>
                   <SiteLink
                     to={["concept", "method", "two-languages"]}
                     label={["One proof, two languages", "一個證明，兩種語言"]}
@@ -1857,6 +1975,11 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 "E. Naslund, A proof review of The Music of the Primes (GitHub)",
               url: "https://github.com/enaslund/rh-verification",
+            },
+            {
+              label:
+                'Numberphile, "How did they crack the Riemann Hypothesis?", with Jon Keating (YouTube, 23 Nov 2026)',
+              url: "https://www.youtube.com/watch?v=PjGlt3y-Nco",
             },
           ]}
         />
@@ -1906,8 +2029,14 @@ export default function RhConcept({ section }: { section: string | null }) {
           />
           <P
             t={[
-              'The prize-awarding institution draws the same line. Martin Bridson (Clay Mathematics Institute): "the notion of correctness has been somewhat separated from understanding … a Lean certificate is not enough" — the Millennium Prize rules still require established publication, a two-year wait, and expert understanding.',
-              "頒發千禧年大獎的機構也畫出同樣的界線。Martin Bridson（克雷數學研究所所長）：「正確性的概念某種程度上已與理解分離……Lean 認證還不夠」——大獎的規則依然要求正式發表、等待兩年，並獲得專家的理解。（中文為本站翻譯。）",
+              'The prize-awarding institution draws the same line. Martin Bridson (Clay Mathematics Institute): "the notion of correctness has been somewhat separated from understanding … a Lean certificate is not enough": the Millennium Prize rules still require established publication, a two-year wait, and expert understanding.',
+              "頒發千禧年大獎的機構也畫出同樣的界線。Martin Bridson（克雷數學研究所所長）：「正確性的概念某種程度上已與理解分離……Lean 認證還不夠」：大獎的規則依然要求正式發表、等待兩年，並獲得專家的理解。（中文為本站翻譯。）",
+            ]}
+          />
+          <P
+            t={[
+              'Jon Keating (Oxford) adds the counterpoint: while he hopes to understand the ideas, he compares AI to the Hubble Space Telescope: machines may see beyond what our brains can hold directly, so "perhaps we just got to trust those machines."',
+              "Jon Keating（牛津大學）補充了另一面的看法：雖然他希望能理解其中的想法，但也把 AI 比作哈伯太空望遠鏡：機器也許能看見人類大腦無法直接掌握的東西，「也許我們只能信任這些機器。」（中文為本站翻譯。）",
             ]}
           />
           <Watch
@@ -1927,6 +2056,14 @@ export default function RhConcept({ section }: { section: string | null }) {
                 ],
                 id: BRIDSON,
                 at: 209,
+              },
+              {
+                label: [
+                  "Jon Keating on Numberphile",
+                  "Jon Keating 在 Numberphile",
+                ],
+                id: KEATING,
+                at: 1082,
               },
             ]}
           />
@@ -1971,6 +2108,11 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 "K. Buzzard, Fermat's Last Theorem — how it's going (Xena, 11 Dec 2024)",
               url: "https://xenaproject.wordpress.com/2024/12/11/fermats-last-theorem-how-its-going/",
+            },
+            {
+              label:
+                'Numberphile, "How did they crack the Riemann Hypothesis?", with Jon Keating (YouTube, 23 Nov 2026)',
+              url: "https://www.youtube.com/watch?v=PjGlt3y-Nco",
             },
             {
               label:
