@@ -359,7 +359,7 @@ export default function AiNativeConcept({ section }: { section: string | null })
               ["All 22,028,942 implications between 4,694 laws settled in Lean by 14 Apr 2025.", "4,694 條定律之間全部 22,028,942 條蘊涵，到 2025 年 4 月 14 日都在 Lean 中解決。"],
             ],
             [
-              ["**riemann-masullo** (Nov 2026)", "**riemann-masullo**（2026 年 11 月）"],
+              ["[**riemann-masullo**](https://github.com/mccorvie/riemann-masullo) (Nov 2026)", "[**riemann-masullo**](https://github.com/mccorvie/riemann-masullo)（2026 年 11 月）"],
               ["GitHub; people and their coding agents", "GitHub；人和他們的程式代理"],
               ["the Lean kernel", "Lean 核心"],
               ["About 2,660 pull requests from about ninety people; about 13,200 theorems of a 940-page draft stated in four days.", "約九十人、約 2,660 個 pull request；四天內把 940 頁草稿中約 13,200 條定理寫成陳述。"],
@@ -375,8 +375,8 @@ export default function AiNativeConcept({ section }: { section: string | null })
         <Callout kind="warn" title={["What the gate does not check", "這道關卡不檢查什麼"]}>
           <P
             t={[
-              "The kernel checks proofs, not intentions. A statement with a wrong definition, or one that says something other than the paper, can pass and be merged. So the human work that does not go away in a git project is **reviewing statements and definitions**: the maintainers' job, and the reason the riemann-masullo issue tracker discusses wording, not proofs.",
-              "核心檢查的是證明，不是意圖。一條定義寫錯、或說的跟論文不一樣的陳述，也可能通過並被合併。所以在 git 專案裡，不會消失的人的工作是**審查陳述與定義**：這是維護者的工作，也是 riemann-masullo 的 issue 討論的是措辭、不是證明的原因。",
+              "The kernel checks proofs, not intentions. A statement with a wrong definition, or one that says something other than the paper, can pass and be merged. So the human work that does not go away in a git project is **reviewing statements and definitions**: the maintainers' job, and the reason the [riemann-masullo](https://github.com/mccorvie/riemann-masullo) issue tracker discusses wording, not proofs.",
+              "核心檢查的是證明，不是意圖。一條定義寫錯、或說的跟論文不一樣的陳述，也可能通過並被合併。所以在 git 專案裡，不會消失的人的工作是**審查陳述與定義**：這是維護者的工作，也是 [riemann-masullo](https://github.com/mccorvie/riemann-masullo) 的 issue 討論的是措辭、不是證明的原因。",
             ]}
           />
           <SiteLink to={["concept", "limits", "as-written"]} label={["A proof checks the statement as written", "證明只檢查寫下來的陳述"]} />
@@ -755,6 +755,38 @@ export default function AiNativeConcept({ section }: { section: string | null })
             ]}
           />
         </Callout>
+        <Callout kind="note" title={["Mid-December 2026: proof indigestion, motivated explanations, and scientific norms", "2026 年 12 月中旬：證明消化不良、動機解說與科學規範"]}>
+          <List
+            items={[
+              [
+                "**Science's 2026 Breakthrough of the Year.** *Science* named AI's transformational impact on mathematics its 2026 Breakthrough of the Year (citing the Riemann hypothesis, Navier–Stokes and the wave of AI-generated proofs), while Editor-in-Chief H. Holden Thorp emphasized that lines of verified code mean little until converted into human understanding.",
+                "**《Science》2026 年度突破。**《Science》把 AI 對數學的轉型衝擊評選為 2026 年度突破（點出黎曼猜想、Navier–Stokes 與這波 AI 生成證明），同時主編 H. Holden Thorp 強調，驗證過的程式碼若沒有轉化為人類的理解，意義並不大。",
+              ],
+              [
+                "**A new genre of paper: the \"motivated explanation\".** On 2 December Anthropic released a 5-page AI-generated counterexample (and ~3,700-line Lean 4 proof in [anthropics/formal-math](https://github.com/anthropics/formal-math)) to the invariant subspace problem on Hilbert spaces, passing Lean's kernel and `nanoda`. On 14 December Terence Tao posted a 35-page companion paper ([arXiv:2612.21477](https://arxiv.org/abs/2612.21477)) reconstructing the intuition, strategic choices and \"forks in the road\", four days after the [SAIR Foundation](https://sair.foundation) opened registration for its [Understanding Challenge](https://github.com/SAIRcompetition/understanding-challenge-season1) (10 Dec), rewarding exposition and insight over raw proof generation.",
+                "**一種新的論文類型：「動機解說」。** 12 月 2 日 Anthropic 公布一份 5 頁的 AI 生成反例（以及收於 [anthropics/formal-math](https://github.com/anthropics/formal-math)、約 3,700 行的 Lean 4 證明），針對希爾伯特空間上的不變子空間問題給出否定解，通過 Lean 核心與 `nanoda`。12 月 14 日陶哲軒發表 35 頁的伴隨論文（[arXiv:2612.21477](https://arxiv.org/abs/2612.21477)），重建當中的直覺、策略選擇與「岔路口」；四天前（12 月 10 日），[SAIR 基金會](https://sair.foundation)才剛開放「[理解挑戰賽](https://github.com/SAIRcompetition/understanding-challenge-season1)」報名，獎勵解說與洞見而非單純的產出證明。",
+              ],
+              [
+                "**Machine-assisted compression of Lean proofs.** Early-December work on the RH proof (Askianakis, [arXiv:2612.00887](https://arxiv.org/abs/2612.00887); Banks, [arXiv:2612.09198](https://arxiv.org/abs/2612.09198); and Zhou, Terzopoulos and Wu, [arXiv:2612.13303](https://arxiv.org/abs/2612.13303), compressing ~30,000 declarations into 113 Lean-verified theorem units and a 7-box Proof Roadmap) shows machines beginning to help translate formal code back into human mathematical language.",
+                "**機器協助壓縮 Lean 證明。** 12 月初針對 RH 證明的工作（Askianakis，[arXiv:2612.00887](https://arxiv.org/abs/2612.00887)；Banks，[arXiv:2612.09198](https://arxiv.org/abs/2612.09198)；以及 Zhou、Terzopoulos 與 Wu，[arXiv:2612.13303](https://arxiv.org/abs/2612.13303)，將約 30,000 個宣告壓縮成 113 個經 Lean 驗證的定理單元與一張 7 格路線圖）顯示機器已開始幫忙把形式程式碼翻回人類的數學語言。",
+              ],
+              [
+                "**When passing the kernel breaks scientific norms.** On 7 December Levent Alpöge and an anonymous colleague announced 41 major number-theory statements (the *abc* conjecture, Vojta's conjecture, the Extended Riemann Hypothesis) proved with Claude, later sending ~14.6 million lines of Lean with module, file and theorem names scrambled into random strings. Andrew Sutherland (MIT) de-obfuscated the archive and [independently verified all 41 published statements](https://math.mit.edu/~drew/alpoge-anon-claude/) across multiple Lean kernels, yet on 16 December Álvaro Lozano-Robledo published an open letter on [*Proofs and Prompts*](https://proofsandprompts.com/) (signed by hundreds) condemning the obfuscated release, and on 18 December Alpöge apologized on X citing corporate cryptography safeguards. The kernel is only the first gate: openness, readable mathematics and community norms remain indispensable.",
+                "**當通過核心卻破壞了科學規範。** 12 月 7 日，Levent Alpöge 與一位匿名合作者宣布借助 Claude 證出 41 條重要數論陳述（*abc* 猜想、Vojta 猜想、擴展黎曼猜想），稍後提供的約 1,460 萬行 Lean 程式碼卻將模組、檔案與定理名稱打亂成隨機字串。Andrew Sutherland（MIT）反混淆封存檔並在多個 Lean 核心上[獨立驗證全部 41 條陳述](https://math.mit.edu/~drew/alpoge-anon-claude/)，但 Álvaro Lozano-Robledo 仍在 12 月 16 日於 [*Proofs and Prompts*](https://proofsandprompts.com/) 發表公開信（數百人連署）譴責混淆發布，Alpöge 則於 12 月 18 日在 X 致歉並提到公司內部的密碼學安全護欄。核心只是第一道關卡：公開透明、可讀的數學與社群規範仍然不可或缺。",
+              ],
+            ]}
+          />
+          <Sources
+            items={[
+              { label: "Anthropic, anthropics/formal-math (isp-hilbert-spaces, 2 Dec 2026, GitHub)", url: "https://github.com/anthropics/formal-math" },
+              { label: "T. Tao, A motivated explanation of the negative solution to the invariant subspace problem (14 Dec 2026, arXiv:2612.21477)", url: "https://arxiv.org/abs/2612.21477" },
+              { label: "SAIR Foundation, Understanding Challenge Season 1 (10 Dec 2026)", url: "https://sair.foundation" },
+              { label: "Z. Zhou, D. Terzopoulos, Y. N. Wu, Compressing Lean Proofs into Faithful and Concise Human Mathematical Language (8 Dec 2026, arXiv:2612.13303)", url: "https://arxiv.org/abs/2612.13303" },
+              { label: "A. Sutherland, independent verification of the 41 statements (MIT, Dec 2026)", url: "https://math.mit.edu/~drew/alpoge-anon-claude/" },
+              { label: "Á. Lozano-Robledo, open letter on Proofs and Prompts (16 Dec 2026)", url: "https://proofsandprompts.com/" },
+            ]}
+          />
+        </Callout>
         <Callout kind="tip" title={["This site's position (not a consensus)", "本站的立場（不是共識）"]}>
           <List
             items={[
@@ -775,8 +807,8 @@ export default function AiNativeConcept({ section }: { section: string | null })
                 "**數學可以變得複雜得多。** 長到任何一個人都扛不動的證明，現在做得出來、也查得了。2026 年 11 月 20 日，陶哲軒除了黎曼猜想的 Lean 證明，還列出一個宣稱的無外力 Navier–Stokes 方程爆破：「技術上人可讀」、已在 Lean 中形式化，但仍需要一份正式、專業寫成的證明；兩者都還沒被消化。它們看起來是一個新時代的開始，而不是結束。",
               ],
               [
-                "**Machine proofs will be translated for people.** The refactor took the RH proof from 17.4 million lines to 113,000 in five days: from beyond any career to within reach of a small team, by the arithmetic of section 5. This site expects machine-to-human translation to follow, though as of 27 November 2026 no mathematician has read even the compact edition through, and the proof written for people is still the next milestone. Mathematicians sound hopeful: Sylvia Serfaty expects the 250,000 pages of Claude's word-for-word translation to shrink to hundreds, and James Maynard expects to understand the proof within a year or two.",
-                "**機器證明會被翻譯給人看。** 重構在五天內把 RH 證明從 1740 萬行變成 11.3 萬行：照第 5 節的算法，從任何人一輩子都讀不完，變成一個小團隊讀得完。本站預期接下來會出現從機器到人類語言的翻譯；不過截至 2026 年 11 月 27 日，還沒有數學家把精簡版從頭讀完，寫給人看的證明仍是下一個里程碑。數學家們聽起來是樂觀的：Sylvia Serfaty 預期 Claude 那份逐字翻譯的 25 萬頁會縮到幾百頁，James Maynard 預期自己一兩年內就能理解這個證明。",
+                "**Machine proofs will be translated for people.** The refactor took the RH proof from 17.4 million lines to 113,000 in five days: from beyond any career to within reach of a small team, by the arithmetic of section 5. The first expository papers and Lean-verified compressed roadmaps ([arXiv:2612.09198](https://arxiv.org/abs/2612.09198), [arXiv:2612.13303](https://arxiv.org/abs/2612.13303)) arrived in early December, though as of 19 December 2026 a complete proof written for people is still the next milestone, and [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) still answers \"No\". Mathematicians sound hopeful: Sylvia Serfaty expects the 250,000 pages of Claude's word-for-word translation to shrink to hundreds, and James Maynard expects to understand the proof within a year or two.",
+                "**機器證明會被翻譯給人看。** 重構在五天內把 RH 證明從 1740 萬行變成 11.3 萬行：照第 5 節的算法，從任何人一輩子都讀不完，變成一個小團隊讀得完。第一批解說論文與經 Lean 驗證的壓縮路線圖（[arXiv:2612.09198](https://arxiv.org/abs/2612.09198)、[arXiv:2612.13303](https://arxiv.org/abs/2612.13303)）已在 12 月初出現，不過截至 2026 年 12 月 19 日，一份完整寫給人看的證明仍是下一個里程碑，[Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) 仍回答「No」。數學家們聽起來是樂觀的：Sylvia Serfaty 預期 Claude 那份逐字翻譯的 25 萬頁會縮到幾百頁，James Maynard 預期自己一兩年內就能理解這個證明。",
               ],
               [
                 "**Training and daily work will look very different**, as they did in Go and in programming: less time on details a machine can check, more on direction, statements, review and explanation.",
@@ -847,7 +879,7 @@ export default function AiNativeConcept({ section }: { section: string | null })
             { label: "openai/NavierStokesAndEuler: the Navier–Stokes and Euler challenges in Lean (Formalizer's flagship problem)", url: "https://github.com/openai/NavierStokesAndEuler" },
           ]}
         />
-        <p className="text-xs text-gray-500">{pick(["Facts about November 2026 are as of 27 November 2026, with sources on the RH page; Tao's testimony of 1 December 2026 is quoted from the written text as posted by the committee (checked 3 December 2026).", "關於 2026 年 11 月的事實截至 2026 年 11 月 27 日，出處見 RH 頁；陶哲軒 2026 年 12 月 1 日的證詞引自委員會公布的書面文字（2026 年 12 月 3 日核對），中文為本站翻譯。"])}</p>
+        <p className="text-xs text-gray-500">{pick(["Facts about November 2026 are as of 27 November 2026, with sources on the RH page; Tao's testimony of 1 December 2026 is quoted from the written text as posted by the committee (checked 3 December 2026); December 2026 developments (the digestion papers, the invariant subspace problem, the Understanding Challenge, and the 7–18 December obfuscated-code dispute) are as of 19 December 2026.", "關於 2026 年 11 月的事實截至 2026 年 11 月 27 日，出處見 RH 頁；陶哲軒 2026 年 12 月 1 日的證詞引自委員會公布的書面文字（2026 年 12 月 3 日核對）；2026 年 12 月的發展（消化論文、不變子空間問題、理解挑戰賽與 12 月 7–18 日的混淆程式碼爭議）截至 2026 年 12 月 19 日，中文為本站翻譯。"])}</p>
       </Section>
     </Page>
   );

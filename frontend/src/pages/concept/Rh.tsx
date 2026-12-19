@@ -4,7 +4,7 @@
  * the pipeline (question → curated statement → AI search → machine gates → digestion → understanding), the mirror case
  * of the same day (Masullo's all-human GRH proposal), and where the site stands next to the mainstream view (a timeline).
  * Fast-moving facts are dated (22 November 2026; the shorter rewrite and the state of Masullo's formalization: 27
- * November 2026; Clay Mathematics Institute response and working-guide notes: 30 November 2026; Tao's testimony: 1 December 2026). Pictures: RhFigures.tsx.
+ * November 2026; Clay Mathematics Institute response and working-guide notes: 30 November 2026; Tao's testimony: 1 December 2026; December digestion papers, reading guides, and mid-December 2026 developments: 19 December 2026). Pictures: RhFigures.tsx.
  */
 import { RelatedProblems, RichText, useLang } from "@learnkit/web";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
@@ -39,8 +39,8 @@ import {
 
 const PAGE = "rh";
 const AS_OF: [string, string] = [
-  "Facts about the claims on this page are as of 22 November 2026, except where dated later: the 76,000-line refactor of the Lean proof and the state of Masullo's formalization are as of 27 November; the Clay Mathematics Institute's response and the working-guide notes are as of 30 November; Terence Tao's congressional testimony is as of 1 December.",
-  "本頁關於這些宣稱的事實，除另標日期者外截至 2026 年 11 月 22 日；7.6 萬行的 Lean 重構版與 Masullo 形式化的現況截至 11 月 27 日；克雷數學研究所的回應與工作指南說明截至 11 月 30 日；陶哲軒的國會證詞截至 12 月 1 日。",
+  "Facts about the claims on this page are as of 22 November 2026, except where dated later: the 76,000-line refactor of the Lean proof and the state of Masullo's formalization are as of 27 November; the Clay Mathematics Institute's response and the working-guide notes are as of 30 November; Terence Tao's congressional testimony is as of 1 December; the December digestion papers, reading guides, and mid-December developments are as of 19 December 2026.",
+  "本頁關於這些宣稱的事實，除另標日期者外截至 2026 年 11 月 22 日；7.6 萬行的 Lean 重構版與 Masullo 形式化的現況截至 11 月 27 日；克雷數學研究所的回應與工作指南說明截至 11 月 30 日；陶哲軒的國會證詞截至 12 月 1 日；12 月的消化論文、閱讀指南與 12 月中旬的發展截至 2026 年 12 月 19 日。",
 ];
 
 const RhMaps = lazy(() => import("./RhMaps"));
@@ -163,6 +163,11 @@ const FACES = {
   serfaty: { name: "Sylvia Serfaty" },
   maynard: { name: "James Maynard" },
   rubinstein: { name: "Michael Rubinstein" },
+  banks: { name: "William D. Banks" },
+  zhou: { name: "Ziheng Zhou" },
+  tao: { name: "Terence Tao" },
+  lozanoRobledo: { name: "Álvaro Lozano-Robledo" },
+  sutherland: { name: "Andrew Sutherland" },
   vakil: {
     name: "Ravi Vakil",
     photo: {
@@ -458,6 +463,51 @@ const EVENTS: {
       },
     ],
   },
+  {
+    year: "1–8 Dec 2026",
+    kind: "slow",
+    faces: [FACES.banks, FACES.zhou],
+    who: [
+      "**Evidence:** the first digestion papers and maps",
+      "**證據：** 第一批消化論文與閱讀地圖",
+    ],
+    said: [
+      'Early December brings four complementary efforts to open the proof: Leonidas Askianakis (1 Dec, [arXiv:2612.00887](https://arxiv.org/abs/2612.00887)) traces 58 key inferences and finds all 58 draw on pre-existing documented techniques (48 single prior arguments, 7 combinations of earlier techniques); William D. Banks (5 Dec, [arXiv:2612.09198](https://arxiv.org/abs/2612.09198)) writes an expository account of the reductions, twisted lattices, theta lifts and Theorems A–C; Ziheng Zhou, Demetri Terzopoulos and Ying Nian Wu (8 Dec, [arXiv:2612.13303](https://arxiv.org/abs/2612.13303)) compress the compact Lean proof into 113 Lean-verified theorem units and a 7-box Proof Roadmap; and Bartosz Naskręcki builds [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev), a status dashboard and line-linked reading guide. The community tracker [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) still answers "No" as of 19 December 2026.',
+      "12 月初出現四個互補的拆解與導讀工作：Leonidas Askianakis（12 月 1 日，[arXiv:2612.00887](https://arxiv.org/abs/2612.00887)）追查 58 個關鍵推論，發現全數都建立在既有文獻記錄過的技術上（48 個對應單一既有論證，7 個來自既有技術的組合）；William D. Banks（12 月 5 日，[arXiv:2612.09198](https://arxiv.org/abs/2612.09198)）寫出化約、扭轉格、theta lift 與定理 A–C 的解說論文；Ziheng Zhou、Demetri Terzopoulos 與 Ying Nian Wu（12 月 8 日，[arXiv:2612.13303](https://arxiv.org/abs/2612.13303)）把精簡版 Lean 證明壓縮成 113 個經 Lean 重建驗證的定理單元與一張 7 格路線圖；Bartosz Naskręcki 則建立 [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev) 狀態儀表板與逐行對應的閱讀指南。截至 2026 年 12 月 19 日，社群追蹤站 [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) 的答案仍是「No」。",
+    ],
+    chip: [
+      "human checking is slow; machine help is arriving",
+      "人工檢查很慢；機器的幫助正在到來",
+    ],
+  },
+  {
+    year: "14 Dec 2026",
+    kind: "understand",
+    faces: [FACES.tao],
+    who: [
+      "**Terence Tao** (UCLA, Fields Medal 2006)",
+      "**陶哲軒**（UCLA，2006 年菲爾茲獎）",
+    ],
+    said: [
+      "Following Anthropic's 2 December release of a 5-page AI-generated counterexample (with a ~3,700-line Lean 4 proof in [anthropics/formal-math](https://github.com/anthropics/formal-math)) to the invariant subspace problem on Hilbert spaces, Tao posts a 35-page \"motivated explanation\" ([arXiv:2612.21477](https://arxiv.org/abs/2612.21477)) reconstructing its intuition, strategic choices and \"forks in the road\", four days after the [SAIR Foundation](https://sair.foundation), which he chairs, opens registration for its [Understanding Challenge](https://github.com/SAIRcompetition/understanding-challenge-season1) (10 Dec), rewarding insight and exposition over raw proof generation.",
+      "Anthropic 於 12 月 2 日公布一份 5 頁的 AI 生成反例（附約 3,700 行的 Lean 4 證明，收於 [anthropics/formal-math](https://github.com/anthropics/formal-math)），宣稱在希爾伯特空間上對不變子空間問題給出否定解。陶哲軒隨後於 12 月 14 日發表 35 頁的「動機解說」（[arXiv:2612.21477](https://arxiv.org/abs/2612.21477)），重建當中的直覺、策略選擇與「岔路口」；就在四天前（12 月 10 日），由他擔任理事會主席的 [SAIR 基金會](https://sair.foundation)剛開放「[理解挑戰賽](https://github.com/SAIRcompetition/understanding-challenge-season1)」報名，獎勵洞見與解說而非單純的產出證明。",
+    ],
+    chip: ["understanding is the bottleneck", "瓶頸在理解"],
+  },
+  {
+    year: "16–18 Dec 2026",
+    kind: "understand",
+    faces: [FACES.lozanoRobledo, FACES.sutherland],
+    who: [
+      "**Evidence:** 41 statements, obfuscated code, and an open letter",
+      "**證據：** 41 條陳述、混淆程式碼與一封公開信",
+    ],
+    said: [
+      "On 7 December Alpöge and an anonymous colleague announce 41 major number-theory statements (including the *abc* conjecture, Vojta's conjecture and the Extended Riemann Hypothesis) proved with Claude, initially posting only statements stubbed with `sorry`, followed by ~14.6 million lines of Lean across 15 projects with module, file and theorem names replaced by random strings. Andrew Sutherland (MIT) de-obfuscates the archive and [independently verifies all 41 published statements](https://math.mit.edu/~drew/alpoge-anon-claude/) across multiple Lean kernels (confirming formal validity, while noting that whether the formal definitions match informal intent is a separate question). On 16 December Álvaro Lozano-Robledo (University of Connecticut) publishes an open letter on [*Proofs and Prompts*](https://proofsandprompts.com/) (signed by hundreds) condemning the obfuscated release and urging mathematicians and the Lean community not to cooperate with obfuscated code. On 18 December Alpöge posts an apology on X citing corporate cryptography safeguards (including holding back a key component, \"The Definition\") and a rushed release, noting that Luke Sernau had produced cleaner Lean code.",
+      "12 月 7 日，Alpöge 與一位匿名合作者宣布借助 Claude 證出 41 條重要數論陳述（包括 *abc* 猜想、Vojta 猜想與擴展黎曼猜想），起初只公布填著 `sorry` 的陳述，隨後才提供跨 15 個專案、約 1,460 萬行的 Lean 程式碼，但模組、檔案與定理名稱都被程式換成隨機字串。Andrew Sutherland（MIT）反混淆該封存檔，並在多個 Lean 核心上[獨立驗證全部 41 條已公布陳述](https://math.mit.edu/~drew/alpoge-anon-claude/)（確認形式上有效，但也強調形式定義是否符合非形式本意是另一回事）。12 月 16 日，康乃狄克大學的 Álvaro Lozano-Robledo 在 [*Proofs and Prompts*](https://proofsandprompts.com/) 發表公開信（獲數百人連署），批評這次混淆發布，呼籲數學界與 Lean 社群拒絕配合混淆程式碼。12 月 18 日，Alpöge 在 X 發文致歉，提到公司內部的密碼學安全護欄（包括保留了關鍵組件「The Definition」）與倉促發布，並表示同事 Luke Sernau 已做出更乾淨的 Lean 程式碼。",
+    ],
+    chip: ["checked; openness still matters", "已檢查；公開透明仍然關鍵"],
+  },
 ];
 
 /**
@@ -621,8 +671,8 @@ function RefactorWhat() {
     <>
       <P
         t={[
-          "On 25 November Luke Sernau, with colleagues at Anthropic and Claude, published a **refactor** of the proof (lsernau/grh-lean): the five theorem statements (RH, and GRH for Dirichlet *L*-functions in four forms) are word for word the same as in the original, and the proofs behind them were rewritten. The README credits the mathematics plainly: \"The proof is Levent Alpöge's, with Claude.\" It keeps that proof's method, but many steps now use other arguments, and parts, mostly background, were ported and rewritten.",
-          "11 月 25 日，Luke Sernau 與 Anthropic 的同事、以及 Claude 一起，發布了這份證明的**重構**版（lsernau/grh-lean）：五條定理陳述（RH，以及 Dirichlet *L* 函數 GRH 的四種形式）與原版一字不差，陳述背後的證明則被整個改寫。README 清楚交代數學是誰的：「證明是 Levent Alpöge 的，與 Claude 一起。」它保留了那份證明的方法，但許多步驟改用別的論證，有些部分（大多是背景知識）是移植過來再改寫的。",
+          "On 25 November Luke Sernau, with colleagues at Anthropic and Claude, published a **refactor** of the proof ([lsernau/grh-lean](https://github.com/lsernau/grh-lean)): the five theorem statements (RH, and GRH for Dirichlet *L*-functions in four forms) are word for word the same as in the original, and the proofs behind them were rewritten. The README credits the mathematics plainly: \"The proof is Levent Alpöge's, with Claude.\" It keeps that proof's method, but many steps now use other arguments, and parts, mostly background, were ported and rewritten.",
+          "11 月 25 日，Luke Sernau 與 Anthropic 的同事、以及 Claude 一起，發布了這份證明的**重構**版（[lsernau/grh-lean](https://github.com/lsernau/grh-lean)）：五條定理陳述（RH，以及 Dirichlet *L* 函數 GRH 的四種形式）與原版一字不差，陳述背後的證明則被整個改寫。README 清楚交代數學是誰的：「證明是 Levent Alpöge 的，與 Claude 一起。」它保留了那份證明的方法，但許多步驟改用別的論證，有些部分（大多是背景知識）是移植過來再改寫的。",
         ]}
       />
       <Figure
@@ -663,8 +713,8 @@ function OriginalStatus() {
       <List
         items={[
           [
-            "The re-check repository (leanprover-community/riemann-hypothesis) keeps the published source exactly as its first commit: 175,187 files, 17,374,215 lines. On 21 November 2026 the Lean and Mathlib communities posted a joint statement: \"We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.\" Two independent tools (`comparator` and `con-leche --compare`) confirmed that the theorem proved is exactly Mathlib's `RiemannHypothesis`; several proof checkers, including Lean's official kernel, `con-leche` and `con-ron`, accepted the exported proof.",
-            "重驗儲存庫（leanprover-community/riemann-hypothesis）的第一個 commit 原封不動保留公開的原始碼：175,187 個檔案、17,374,215 行。2026 年 11 月 21 日，Lean 與 Mathlib 社群發表聯合聲明：「我們在此認證，黎曼猜想的陳述與證明都是正確的。」兩個獨立工具（`comparator` 與 `con-leche --compare`）確認被證明的定理正是 Mathlib 的 `RiemannHypothesis`；包括 Lean 官方核心、`con-leche` 與 `con-ron` 在內的好幾個證明檢查器，都接受了匯出的證明。",
+            "The re-check repository ([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)) keeps the published source exactly as its first commit: 175,187 files, 17,374,215 lines. On 21 November 2026 the Lean and Mathlib communities posted a joint statement: \"We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.\" Two independent tools (`comparator` and `con-leche --compare`) confirmed that the theorem proved is exactly Mathlib's `RiemannHypothesis`; several proof checkers, including Lean's official kernel, `con-leche` and `con-ron`, accepted the exported proof.",
+            "重驗儲存庫（[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)）的第一個 commit 原封不動保留公開的原始碼：175,187 個檔案、17,374,215 行。2026 年 11 月 21 日，Lean 與 Mathlib 社群發表聯合聲明：「我們在此認證，黎曼猜想的陳述與證明都是正確的。」兩個獨立工具（`comparator` 與 `con-leche --compare`）確認被證明的定理正是 Mathlib 的 `RiemannHypothesis`；包括 Lean 官方核心、`con-leche` 與 `con-ron` 在內的好幾個證明檢查器，都接受了匯出的證明。",
           ],
           [
             'A static scan finds no `axiom`, `sorry`, `native_decide` or `unsafe` in the text, but it does use metaprogramming that builds declarations directly, where "the kernel is the only check". That is exactly why the independent kernels matter.',
@@ -875,8 +925,8 @@ function ForPeopleOutlook() {
       <p className="text-xs text-gray-500">
         <RichText
           text={pick([
-            "Quotes are from the recordings; the Chinese is this site's translation. As of 30 November 2026 no complete proof written for people has been published.",
-            "引文出自錄音；中文為本站翻譯。截至 2026 年 11 月 30 日，還沒有完整的、寫給人看的證明發表。",
+            "Quotes are from the recordings; the Chinese is this site's translation. As of 19 December 2026 no complete, fully digested proof written for people has been published, though early expository papers and compressed roadmaps appeared in December.",
+            "引文出自錄音；中文為本站翻譯。截至 2026 年 12 月 19 日，還沒有完整、已被徹底消化且寫給人看的證明發表，不過 12 月已出現第一批解說論文與壓縮路線圖。",
           ])}
         />
       </p>
@@ -1063,12 +1113,25 @@ const MILESTONES: Milestone[] = [
     body: <ClayInstitute />,
   },
   {
+    id: "digestion-papers",
+    date: ["1–8 Dec 2026", "2026/12/1–8"],
+    title: [
+      "Expository papers, compressed roadmaps and reading guides",
+      "解說論文、壓縮路線圖與閱讀指南",
+    ],
+    summary: [
+      "Four complementary efforts begin unpacking the Lean proof: Leonidas Askianakis ([arXiv:2612.00887](https://arxiv.org/abs/2612.00887)) audits 58 key inferences against earlier literature (all 58 draw on pre-existing techniques: 48 single arguments, 7 combinations); William D. Banks ([arXiv:2612.09198](https://arxiv.org/abs/2612.09198)) writes an expository account of the analytic reductions, twisted lattices, theta lifts and Theorems A–C; Ziheng Zhou, Demetri Terzopoulos and Ying Nian Wu ([arXiv:2612.13303](https://arxiv.org/abs/2612.13303)) compress the compact Lean proof (~71,000 lines, ~29,836 declarations) into 113 Lean-verified theorem units and a 7-box Proof Roadmap (catching 32 minor naming/documentation discrepancies); and Bartosz Naskręcki launches [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev), a status dashboard, proof guide and line-linked handout.",
+      "四項互補的工作開始拆解這份 Lean 證明：Leonidas Askianakis（[arXiv:2612.00887](https://arxiv.org/abs/2612.00887)）對照既有文獻稽核 58 個關鍵推論（全數出自既有技術：48 個為單一既有論證，7 個為組合）；William D. Banks（[arXiv:2612.09198](https://arxiv.org/abs/2612.09198)）撰寫解析化約、扭轉格、theta lift 與定理 A–C 的解說論文；Ziheng Zhou、Demetri Terzopoulos 與 Ying Nian Wu（[arXiv:2612.13303](https://arxiv.org/abs/2612.13303)）把精簡版 Lean 證明（約 7.1 萬行、約 29,836 個宣告）壓縮為 113 個經 Lean 重建驗證的定理單元與一張 7 格路線圖（同時抓出 32 處輕微的命名／文件落差）；Bartosz Naskręcki 則推出 [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev) 狀態儀表板、證明指南與逐行對應的閱讀講義。",
+    ],
+    status: "done",
+  },
+  {
     id: "for-people",
     date: ["Next", "接下來"],
     title: ["A complete proof written for people", "一份完整、寫給人看的證明"],
     summary: [
-      'Still to come. Alpöge intends "to write it properly". Besides the outline, Rubinstein\'s page links a 265-page working guide specialised to ζ, "written with Claude, Codex and Gemini as an aid to studying it", which reduces the main inequality to thirteen hypotheses stated in classical terms, none yet proved outright. As of 30 November 2026.',
-      "還沒有出現。Alpöge 打算「好好地把它寫出來」。除了那份大綱，Rubinstein 的頁面還連到一份 265 頁、專門針對 ζ 的工作指南，「與 Claude、Codex 和 Gemini 一起寫成，作為研讀它的輔助」，它把主不等式化約成十三條用古典語言陳述的假設，目前沒有一條被完整證出。截至 2026 年 11 月 30 日。",
+      'Still to come. Alpöge intends "to write it properly", and despite the December expository papers, compressed roadmaps and reading guides above (and Rubinstein\'s 265-page working guide linked from his page), the community tracker [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) still answers "No". As of 19 December 2026.',
+      "還沒有出現。Alpöge 打算「好好地把它寫出來」；儘管 12 月已出現上述解說論文、壓縮路線圖與閱讀指南（以及 Rubinstein 頁面上連結的 265 頁工作指南），社群追蹤站 [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) 的答案仍是「No」。截至 2026 年 12 月 19 日。",
     ],
     status: "next",
     body: <ForPeopleOutlook />,
@@ -1422,8 +1485,8 @@ export default function RhConcept({ section }: { section: string | null }) {
       title={["AI + human: the Riemann case", "AI + 人：黎曼猜想的案例"]}
       intro={[
         "On 20 November 2026 a claimed proof of the Riemann hypothesis arrived as 17 million lines of Lean, written with an AI. On the same day an all-human proposal for the generalized version was announced, and readers using AI reported problems in it within hours. Together they show how a proof made by people and machines is built, what each side is good for, and what no checker can settle. This page draws the architecture, from a beginner's picture to the research questions. As of 22 November 2026 the Lean proof is " +
-          "certified by the Lean and Mathlib communities (21 November 2026), but its mathematics is still being digested; the all-human proposal is not accepted. Since then (as of 27 November) the Lean proof has been refactored into 76,000 lines, and the all-human proposal's main step has been shown in Lean to be as strong as what it sets out to prove. On 30 November the Clay Mathematics Institute's president said it has labeled RH \"active\" rather than settled: a Lean certificate speaks to correctness, but the Millennium Prize still requires established publication, a two-year wait, and expert human understanding. This page explains the process, not a verdict on the mathematics.",
-        "2026 年 11 月 20 日，一個宣稱的黎曼猜想證明以 1700 萬行 Lean 的形式出現，是與 AI 合作寫成的。同一天，另一份完全由人寫的推廣版證明提案公布，而借助 AI 的讀者在幾小時內就回報了其中的問題。兩件事放在一起，正好說明人與機器合作的證明怎麼搭起來、各自擅長什麼，以及有什麼是任何檢查器都無法判定的。本頁把整個架構畫出來，從初學者看得懂的圖一路到研究層級的問題。截至 2026 年 11 月 22 日，那份 Lean 證明已由 Lean 與 Mathlib 社群認證（2026 年 11 月 21 日），但其中的數學仍在消化中；完全由人寫的提案則尚未被接受。在那之後（截至 11 月 27 日），Lean 證明被重構成 7.6 萬行，而那份完全由人寫的提案，其主要步驟已在 Lean 中被證明和它要證的結論一樣強。11 月 30 日，克雷數學研究所所長表示已將 RH 標為「進行中」而非「已解決」：Lean 認證關乎正確性，但千禧年大獎仍要求正式發表、等待兩年，並獲得專家的理解與接受。本頁說明的是過程，不是對這些數學的判決。",
+          "certified by the Lean and Mathlib communities (21 November 2026), but its mathematics is still being digested; the all-human proposal is not accepted. Since then (as of 27 November) the Lean proof has been refactored into 76,000 lines, and the all-human proposal's main step has been shown in Lean to be as strong as what it sets out to prove. On 30 November the Clay Mathematics Institute's president said it has labeled RH \"active\" rather than settled: a Lean certificate speaks to correctness, but the Millennium Prize still requires established publication, a two-year wait, and expert human understanding. In December the first expository papers, compressed roadmaps and reading guides appeared (though the community tracker still answers \"No\" to whether we understand the proof), while a new wave of AI-assisted Lean proofs (including a 7 December drop of 41 number-theory statements in obfuscated code) sparked a sharp debate over transparency and scientific norms (as of 19 December 2026). This page explains the process, not a verdict on the mathematics.",
+        "2026 年 11 月 20 日，一個宣稱的黎曼猜想證明以 1700 萬行 Lean 的形式出現，是與 AI 合作寫成的。同一天，另一份完全由人寫的推廣版證明提案公布，而借助 AI 的讀者在幾小時內就回報了其中的問題。兩件事放在一起，正好說明人與機器合作的證明怎麼搭起來、各自擅長什麼，以及有什麼是任何檢查器都無法判定的。本頁把整個架構畫出來，從初學者看得懂的圖一路到研究層級的問題。截至 2026 年 11 月 22 日，那份 Lean 證明已由 Lean 與 Mathlib 社群認證（2026 年 11 月 21 日），但其中的數學仍在消化中；完全由人寫的提案則尚未被接受。在那之後（截至 11 月 27 日），Lean 證明被重構成 7.6 萬行，而那份完全由人寫的提案，其主要步驟已在 Lean 中被證明和它要證的結論一樣強。11 月 30 日，克雷數學研究所所長表示已將 RH 標為「進行中」而非「已解決」：Lean 認證關乎正確性，但千禧年大獎仍要求正式發表、等待兩年，並獲得專家的理解與接受。到了 12 月，第一批解說論文、壓縮路線圖與閱讀指南陸續出現（不過社群追蹤站對「我們理解這份證明了嗎」仍回答「No」）；同時，新一波 AI 協助的 Lean 證明（包括 12 月 7 日以混淆程式碼丟出的 41 條數論陳述）也點燃了關於透明公開與科學規範的激烈爭論（截至 2026 年 12 月 19 日）。本頁說明的是過程，不是對這些數學的判決。",
       ]}
     >
       {/* ------------------------------------------------------------------------------------------------ 1 */}
@@ -1752,6 +1815,18 @@ export default function RhConcept({ section }: { section: string | null }) {
                       "**12 月 1 日：這把梯子到了國會。** 2026 年 12 月 1 日，陶哲軒在美國眾議院科學、太空與科技委員會的研究與科技小組委員會作證。他的書面證詞沒有點名這三個結果中的任何一個，卻把兩把梯子之間的落差說成當下的問題：「答案先湧進來，但對這些答案從何而來、如何與這門學科的其他部分相連、又開啟了哪些有希望的新方向的理解，現在明顯落後。」他呼籲培養更多「具備解釋、稽核與控制 AI 系統之訓練與才能」的人。AI 原生數學頁有更完整的引述。",
                     ]}
                   />
+                  <P
+                    t={[
+                      '**1–8 December: the first digestion papers and reading guides.** Four efforts begin turning the formal proof into human-readable structure: **Leonidas Askianakis** (Stanford, 1 Dec, [arXiv:2612.00887](https://arxiv.org/abs/2612.00887)) audits 58 key inferences in the Lean proof and finds all 58 draw on pre-existing documented techniques (48 single prior arguments, 7 combinations of earlier techniques); **William D. Banks** (University of Missouri, 5 Dec, [arXiv:2612.09198](https://arxiv.org/abs/2612.09198)) writes an expository breakdown of the analytic reductions, twisted lattices, theta lifts and Theorems A–C in classical language (verifying the outer setup and assembly by hand while using AI to read the middle layers); **Ziheng Zhou, Demetri Terzopoulos and Ying Nian Wu** (UCLA, 8 Dec, [arXiv:2612.13303](https://arxiv.org/abs/2612.13303)) frame understanding as rate–distortion compression for a mathematics graduate student, compressing the compact Lean proof (~71,000 lines, ~29,836 declarations) into 113 theorem units and a 7-box Proof Roadmap, cross-checked by rebuilding each unit in Lean (catching 32 minor naming and documentation discrepancies); and **Bartosz Naskręcki** (Adam Mickiewicz University, Poznań) builds [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev), an open-source status dashboard, architectural guide (`proof-guide.pdf`) and line-linked reading handout. Tracking all of them, the community site [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/) still answers **No** as of 19 December 2026.',
+                      "**12 月 1–8 日：第一批消化論文與閱讀指南。** 四項工作開始把形式化證明轉成人可讀的結構：**Leonidas Askianakis**（史丹佛，12 月 1 日，[arXiv:2612.00887](https://arxiv.org/abs/2612.00887)）稽核了 Lean 證明裡的 58 個關鍵推論，發現全數都運用了既有文獻記錄過的技術（48 個對應單一既有論證，7 個來自既有技術的組合）；**William D. Banks**（密蘇里大學，12 月 5 日，[arXiv:2612.09198](https://arxiv.org/abs/2612.09198)）用古典語言撰寫解析化約、扭轉格、theta lift 與定理 A–C 的解說論文（外層架構與最後組裝由人手驗，中層細節借助 AI 閱讀）；**Ziheng Zhou、Demetri Terzopoulos 與 Ying Nian Wu**（UCLA，12 月 8 日，[arXiv:2612.13303](https://arxiv.org/abs/2612.13303)）把理解視為針對數學研究生的率失真壓縮問題，將精簡版 Lean 證明（約 7.1 萬行、約 29,836 個宣告）壓縮為 113 個定理單元與一張 7 格證明路線圖，並透過在 Lean 中重建每個單元交叉驗證（抓出 32 處輕微的命名與文件落差）；**Bartosz Naskręcki**（波茲南亞當密茨凱維奇大學）則建立 [nasqret/riemann-rev](https://github.com/nasqret/riemann-rev)，提供開源狀態儀表板、架構指南（`proof-guide.pdf`）與逐行對應的閱讀講義。彙整這些進度的社群網站 [Do we understand the Riemann Hypothesis proof yet?](https://doweunderstandtheriemannhypothesisproofyet.com/)，截至 2026 年 12 月 19 日的答案仍是 **No**。",
+                    ]}
+                  />
+                  <P
+                    t={[
+                      '**10–15 December: digestion as its own craft.** On 10 December the [**SAIR Foundation**](https://sair.foundation) (chaired by Terence Tao) opens registration for Season 1 of its [Understanding Challenge](https://github.com/SAIRcompetition/understanding-challenge-season1) ("Why It\'s True, What Comes Next"), a competition rewarding human exposition, core insight and new questions over raw proof generation, directly addressing "proof indigestion". On 14 December **Terence Tao** posts a 35-page "motivated explanation" ([arXiv:2612.21477](https://arxiv.org/abs/2612.21477)) of Anthropic\'s 2 December release: a 5-page AI-generated counterexample (with a ~3,700-line Lean 4 proof in [anthropics/formal-math](https://github.com/anthropics/formal-math), passing Lean\'s kernel and `nanoda` under standard axioms) to the invariant subspace problem on separable infinite-dimensional complex Hilbert spaces. Tao\'s paper reconstructs the intuition, strategic choices and "forks in the road" omitted from the dense AI proof.',
+                      "**12 月 10–15 日：消化成為一門專門工作。** 12 月 10 日，由陶哲軒擔任理事會主席的 [**SAIR 基金會**](https://sair.foundation) 開放第一季「[理解挑戰賽](https://github.com/SAIRcompetition/understanding-challenge-season1)」（Why It's True, What Comes Next）報名：這項比賽獎勵人類的解說、核心洞見與新問題，而非單純的產出證明，直接回應「證明消化不良」。12 月 14 日，**陶哲軒**發表一篇 35 頁的「動機解說」（[arXiv:2612.21477](https://arxiv.org/abs/2612.21477)），解讀 Anthropic 12 月 2 日公布的成果：一份 5 頁的 AI 生成反例（附收於 [anthropics/formal-math](https://github.com/anthropics/formal-math)、約 3,700 行的 Lean 4 證明，在標準公理下通過 Lean 核心與 `nanoda`），對可分無窮維複希爾伯特空間上的不變子空間問題給出否定解。陶哲軒的論文重建了這份密集的 AI 證明所略去的直覺、策略選擇與「岔路口」。",
+                    ]}
+                  />
                   <Sources
                     items={[
                       {
@@ -1773,6 +1848,51 @@ export default function RhConcept({ section }: { section: string | null }) {
                         label:
                           "T. Tao, written testimony to the House Subcommittee on Research and Technology (1 Dec 2026, PDF)",
                         url: "https://republicans-science.house.gov/_cache/files/1/b/1b0cdc7a-f8cc-42d9-86d3-d1f8baab5d6e/036E778520799175D9D726532D2871C0BDEB25B2B1CEC91EA5B9E3A98E4BA74B.dr.-tao-witness-testimony.pdf",
+                      },
+                      {
+                        label:
+                          "L. Askianakis, Recombining earlier mathematics in an AI-assisted proof (1 Dec 2026, arXiv:2612.00887)",
+                        url: "https://arxiv.org/abs/2612.00887",
+                      },
+                      {
+                        label:
+                          "W. D. Banks, The Alpöge–Claude proof of the Riemann hypothesis (5 Dec 2026, arXiv:2612.09198)",
+                        url: "https://arxiv.org/abs/2612.09198",
+                      },
+                      {
+                        label:
+                          "Z. Zhou, D. Terzopoulos, Y. N. Wu, Compressing Lean Proofs into Faithful and Concise Human Mathematical Language (8 Dec 2026, arXiv:2612.13303)",
+                        url: "https://arxiv.org/abs/2612.13303",
+                      },
+                      {
+                        label:
+                          "B. Naskręcki, nasqret/riemann-rev: status dashboard, proof guide and reading handout (GitHub)",
+                        url: "https://github.com/nasqret/riemann-rev",
+                      },
+                      {
+                        label:
+                          "Do we understand the Riemann hypothesis proof yet? (community tracker)",
+                        url: "https://doweunderstandtheriemannhypothesisproofyet.com/",
+                      },
+                      {
+                        label:
+                          "Anthropic, anthropics/formal-math (isp-hilbert-spaces, 2 Dec 2026, GitHub)",
+                        url: "https://github.com/anthropics/formal-math",
+                      },
+                      {
+                        label:
+                          "SAIR Foundation, Understanding Challenge Season 1 (10 Dec 2026)",
+                        url: "https://sair.foundation",
+                      },
+                      {
+                        label:
+                          "SAIR Understanding Challenge Season 1 rules and guidelines (GitHub)",
+                        url: "https://github.com/SAIRcompetition/understanding-challenge-season1",
+                      },
+                      {
+                        label:
+                          "T. Tao, A motivated explanation of the negative solution to the invariant subspace problem (14 Dec 2026, arXiv:2612.21477)",
+                        url: "https://arxiv.org/abs/2612.21477",
                       },
                     ]}
                   />
@@ -1816,6 +1936,31 @@ export default function RhConcept({ section }: { section: string | null }) {
                         label:
                           "AI 101, Clay Mathematics Institute president Martin Bridson on Navier–Stokes, RH and the two-year rule (in Mandarin, with Numberphile excerpts, YouTube)",
                         url: "https://www.youtube.com/watch?v=i4wfB9C9kNM",
+                      },
+                      {
+                        label:
+                          "L. Askianakis, Recombining earlier mathematics in an AI-assisted proof (1 Dec 2026, arXiv:2612.00887)",
+                        url: "https://arxiv.org/abs/2612.00887",
+                      },
+                      {
+                        label:
+                          "W. D. Banks, The Alpöge–Claude proof of the Riemann hypothesis (5 Dec 2026, arXiv:2612.09198)",
+                        url: "https://arxiv.org/abs/2612.09198",
+                      },
+                      {
+                        label:
+                          "Z. Zhou, D. Terzopoulos, Y. N. Wu, Compressing Lean Proofs into Faithful and Concise Human Mathematical Language (8 Dec 2026, arXiv:2612.13303)",
+                        url: "https://arxiv.org/abs/2612.13303",
+                      },
+                      {
+                        label:
+                          "B. Naskręcki, nasqret/riemann-rev: status dashboard, proof guide and reading handout (GitHub)",
+                        url: "https://github.com/nasqret/riemann-rev",
+                      },
+                      {
+                        label:
+                          "Do we understand the Riemann hypothesis proof yet? (community tracker)",
+                        url: "https://doweunderstandtheriemannhypothesisproofyet.com/",
                       },
                     ]}
                   />
@@ -2128,6 +2273,26 @@ export default function RhConcept({ section }: { section: string | null }) {
               label:
                 "AI 101, Clay Mathematics Institute president Martin Bridson on Navier–Stokes, RH and the two-year rule (in Mandarin, with Numberphile excerpts, YouTube)",
               url: "https://www.youtube.com/watch?v=i4wfB9C9kNM",
+            },
+            {
+              label:
+                "T. Tao, A motivated explanation of the negative solution to the invariant subspace problem (14 Dec 2026, arXiv:2612.21477)",
+              url: "https://arxiv.org/abs/2612.21477",
+            },
+            {
+              label:
+                "A. Sutherland, independent verification of the 41 statements (MIT, Dec 2026)",
+              url: "https://math.mit.edu/~drew/alpoge-anon-claude/",
+            },
+            {
+              label:
+                "Á. Lozano-Robledo, open letter on Proofs and Prompts (16 Dec 2026)",
+              url: "https://proofsandprompts.com/",
+            },
+            {
+              label:
+                "Do we understand the Riemann hypothesis proof yet? (community tracker)",
+              url: "https://doweunderstandtheriemannhypothesisproofyet.com/",
             },
           ]}
         />
